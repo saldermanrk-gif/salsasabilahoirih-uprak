@@ -1,678 +1,1739 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TKJ Cloud Hub</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-:root{
---bg:#eff8ff;--nav:rgba(255,255,255,.9);--card:#fff;--text:#0c4a6e;
---muted:#64748b;--primary:#0284c7;--light:#e0f2fe;--border:#bae6fd;
---shadow:0 8px 25px rgba(2,132,199,.12);
-}
-body.dark{
---bg:#082f49;--nav:rgba(15,23,42,.94);--card:#0f172a;--text:#e0f2fe;
---muted:#cbd5e1;--primary:#38bdf8;--light:#164e63;--border:#155e75;
---shadow:0 8px 25px rgba(0,0,0,.3);
-}
-*{box-sizing:border-box;margin:0;padding:0;font-family:Poppins,sans-serif}
-body{background:var(--bg);color:var(--text);min-height:100vh;transition:.3s}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-nav{position:sticky;top:0;z-index:10;background:var(--nav);backdrop-filter:blur(12px);padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
-.logo{font-size:1.15rem;font-weight:700;color:var(--primary);text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo img{width:38px;height:38px;object-fit:contain}
-.nav-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn{border:0;border-radius:25px;padding:9px 16px;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.primary{background:linear-gradient(135deg,#0ea5e9,#0284c7);color:white}
-.outline{background:var(--card);color:var(--primary);border:1px solid var(--border)}
-.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.status{font-size:.75rem;background:var(--light);padding:8px 12px;border-radius:20px}
-.hero{text-align:center;padding:45px 5% 25px;max-width:950px;margin:auto}
-.tag{display:inline-block;background:var(--light);color:var(--primary);padding:7px 16px;border-radius:30px;font-size:.8rem;margin-bottom:15px}
-h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.2;margin-bottom:12px}
-.hero p{color:var(--muted);font-size:.92rem;line-height:1.7}
-.progress{background:var(--card);padding:17px;border-radius:16px;box-shadow:var(--shadow);margin:25px auto 0;max-width:650px}
-.progress-head{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;font-weight:600;margin-bottom:10px}
-.progress-bg{height:10px;background:var(--light);border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#0284c7);transition:.4s}
-.controls{max-width:1100px;margin:25px auto;padding:0 5%;display:flex;flex-direction:column;align-items:center;gap:15px}
-.search{width:100%;max-width:550px}
-.search input{width:100%;padding:13px 18px;border-radius:30px;border:1px solid var(--border);background:var(--card);color:var(--text);outline:none}
-.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.filter{padding:8px 15px;border-radius:25px;border:1px solid var(--border);background:var(--card);color:var(--primary);font-size:.82rem}
-.filter.active,.filter:hover{background:var(--primary);color:white}
-.container{max-width:1250px;padding:0 5%;margin:0 auto 50px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
-.card{background:var(--card);padding:22px;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;min-height:230px;transition:.25s}
-.card:hover{transform:translateY(-5px)}
-.card.completed{border:2px solid #22c55e}
-.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.icon-box{width:48px;height:48px;border-radius:14px;background:var(--light);color:var(--primary);display:grid;place-items:center;font-size:1.3rem}
-.category{font-size:.7rem;background:var(--light);color:var(--primary);padding:5px 9px;border-radius:12px}
-.card h3{font-size:1rem;margin-bottom:8px}
-.card p{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:16px}
-.card-footer{display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px solid var(--border);padding-top:12px}
-.read{color:var(--primary);font-size:.8rem;font-weight:600}
-.card-actions{display:flex;gap:6px}
-.small-btn{border:1px solid var(--border);background:var(--light);color:var(--primary);border-radius:20px;padding:6px 9px;font-size:.75rem}
-.small-btn.done{background:#22c55e;color:white}
-.modal{position:fixed;inset:0;background:rgba(2,40,65,.7);z-index:50;display:none;align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex}
-.modal-box{background:var(--card);color:var(--text);width:100%;max-width:850px;max-height:92vh;overflow:auto;border-radius:20px;padding:25px;position:relative;border-top:5px solid var(--primary)}
-.close{position:absolute;right:15px;top:15px;border:0;background:var(--light);color:var(--primary);width:36px;height:36px;border-radius:50%;font-size:1.1rem}
-.modal-title{font-size:1.4rem;margin:13px 45px 18px 0}
-.modal-content{line-height:1.75;color:var(--muted);font-size:.9rem}
-.modal-content h4{color:var(--primary);margin:18px 0 8px}
-.modal-content p,.modal-content li{margin-bottom:8px}
-.modal-content ul,.modal-content ol{padding-left:22px}
-.modal-content code{font-family:"Fira Code";background:var(--light);padding:2px 5px;border-radius:4px;color:var(--primary)}
-.code-block{background:#0f172a;color:#7dd3fc;padding:15px;border-radius:10px;overflow:auto;font-family:"Fira Code";font-size:.8rem;white-space:pre-wrap;margin:10px 0}
-.panel{background:var(--light);padding:17px;border-radius:14px;margin-top:20px}
-.panel h3{font-size:1rem;margin-bottom:12px}
-.field{margin-bottom:12px}
-.field label{display:block;font-size:.8rem;font-weight:600;margin-bottom:5px}
-.control{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);outline:none}
-.comment{background:var(--card);padding:12px;border-radius:10px;margin-top:9px;border:1px solid var(--border)}
-.comment strong{color:var(--primary);font-size:.85rem}
-.comment p{font-size:.82rem;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
-.code-wrapper{position:relative}
-.copy{position:absolute;right:7px;top:7px;background:#164e63;color:white;border:0;padding:5px 9px;border-radius:6px;font-size:.72rem}
-.quiz-question{padding:15px;background:var(--light);border-radius:12px;margin:12px 0}
-.quiz-option{display:block;width:100%;text-align:left;padding:10px;margin-top:7px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text)}
-.quiz-option.selected{background:var(--primary);color:white}
-.quiz-option.correct{background:#16a34a;color:white}
-.quiz-option.wrong{background:#dc2626;color:white}
-.timer{font-family:"Fira Code";font-weight:bold;background:var(--light);padding:8px 13px;border-radius:20px}
-footer{text-align:center;padding:25px;background:var(--nav);color:var(--muted);font-size:.8rem;margin-top:30px}
-.empty{text-align:center;grid-column:1/-1;padding:35px;color:var(--muted)}
-@media(max-width:600px){nav{justify-content:center}.nav-actions{justify-content:center}.hero{padding-top:30px}.modal-box{padding:18px}.card{min-height:210px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TKJ Cloud Hub - Portal Modul, Lab & Kuis Jaringan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #bae6fd 50%, #e0f2fe 100%);
+            --nav-bg: rgba(255, 255, 255, 0.85);
+            --sky-light: #e0f2fe;
+            --sky-primary: #0ea5e9;
+            --sky-medium: #0284c7;
+            --sky-dark: #0369a1;
+            --sky-deep: #0c4a6e;
+            --text-muted: #475569;
+            --white-glass: rgba(255, 255, 255, 0.9);
+            --card-border: rgba(255, 255, 255, 0.95);
+            --modal-bg: #ffffff;
+            --panel-bg: #f0f9ff;
+            --card-shadow: 0 10px 30px rgba(14, 165, 233, 0.15);
+        }
+
+        body.dark-sky {
+            --bg-gradient: linear-gradient(135deg, #082f49 0%, #0c4a6e 50%, #0f172a 100%);
+            --nav-bg: rgba(15, 23, 42, 0.85);
+            --sky-light: #0c4a6e;
+            --sky-primary: #38bdf8;
+            --sky-medium: #7dd3fc;
+            --sky-dark: #bae6fd;
+            --sky-deep: #f0f9ff;
+            --text-muted: #cbd5e1;
+            --white-glass: rgba(15, 23, 42, 0.82);
+            --card-border: rgba(56, 189, 248, 0.25);
+            --modal-bg: #0f172a;
+            --panel-bg: #1e293b;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--sky-deep);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        #network-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(14, 165, 233, 0.25);
+            padding: 0.85rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--sky-medium);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 1.7rem;
+            color: var(--sky-primary);
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(14, 165, 233, 0.45);
+        }
+
+        .btn-outline {
+            background: var(--white-glass);
+            color: var(--sky-dark);
+            border: 1px solid rgba(14, 165, 233, 0.4);
+            padding: 8px 14px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--sky-primary);
+            color: white;
+        }
+
+        .badge-status {
+            background: var(--sky-light);
+            color: var(--sky-dark);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
+
+        .dot {
+            width: 8px; height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 5% 1.5rem;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(14, 165, 233, 0.15);
+            color: var(--sky-dark);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--sky-deep), var(--sky-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-container {
+            max-width: 650px;
+            margin: 0 auto 2rem;
+            background: var(--white-glass);
+            padding: 14px 20px;
+            border-radius: 18px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            background: rgba(14, 165, 233, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #0284c7);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .controls {
+            max-width: 1100px;
+            margin: 0 auto 2.5rem;
+            padding: 0 5%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            align-items: center;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 550px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px 14px 48px;
+            border-radius: 50px;
+            border: 2px solid rgba(14, 165, 233, 0.35);
+            background: var(--white-glass);
+            font-size: 0.98rem;
+            color: var(--sky-deep);
+            outline: none;
+            box-shadow: var(--card-shadow);
+            transition: 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--sky-primary);
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--sky-primary);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 18px;
+            border-radius: 25px;
+            border: 1px solid rgba(14, 165, 233, 0.4);
+            background: var(--white-glass);
+            color: var(--sky-dark);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #0ea5e9;
+            color: white;
+            border-color: #0ea5e9;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto 4rem;
+            padding: 0 5%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--white-glass);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 0.5s ease forwards;
+        }
+
+        .card.completed {
+            border: 2px solid #22c55e;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 35px rgba(14, 165, 233, 0.25);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+
+        .icon-box {
+            width: 50px; height: 50px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            color: #0284c7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            transition: 0.3s;
+        }
+
+        .card:hover .icon-box {
+            background: #0ea5e9;
+            color: white;
+            transform: rotate(-6deg) scale(1.05);
+        }
+
+        .category-badge {
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: var(--sky-light);
+            color: var(--sky-dark);
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            color: var(--sky-deep);
+            cursor: pointer;
+        }
+
+        .card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 18px;
+            cursor: pointer;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid rgba(14, 165, 233, 0.15);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .btn-baca {
+            color: var(--sky-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-actions-right {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-like, .btn-check {
+            background: var(--sky-light);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            color: var(--sky-dark);
+            padding: 5px 11px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.2s;
+        }
+
+        .btn-check.done {
+            background: #22c55e;
+            color: white;
+            border-color: #22c55e;
+        }
+
+        .btn-like:hover {
+            background: #fee2e2;
+            border-color: #fca5a5;
+            color: #dc2626;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(12, 74, 110, 0.65);
+            backdrop-filter: blur(6px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .modal-box {
+            background: var(--modal-bg);
+            color: var(--sky-deep);
+            width: 100%;
+            max-width: 840px;
+            max-height: 92vh;
+            border-radius: 24px;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            border-top: 6px solid #0ea5e9;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 18px; right: 18px;
+            background: var(--sky-light);
+            border: none;
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--sky-dark);
+        }
+
+        .close-btn:hover { background: #fee2e2; color: #ef4444; }
+
+        .modal-title {
+            font-size: 1.6rem;
+            color: var(--sky-deep);
+            margin: 8px 0 14px;
+            padding-right: 40px;
+        }
+
+        .modal-content p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 0.94rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-content h4 {
+            color: var(--sky-primary);
+            margin: 20px 0 8px;
+            font-size: 1.06rem;
+            border-left: 4px solid #0ea5e9;
+            padding-left: 10px;
+        }
+
+        .modal-content ul, .modal-content ol {
+            padding-left: 22px;
+            color: var(--text-muted);
+            line-height: 1.75;
+            font-size: 0.93rem;
+            margin-bottom: 12px;
+        }
+
+        .modal-content li { margin-bottom: 6px; }
+
+        .modal-content code {
+            background: var(--sky-light);
+            color: var(--sky-dark);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+        }
+
+        .info-callout {
+            background: var(--panel-bg);
+            border-left: 4px solid #0284c7;
+            padding: 12px 16px;
+            border-radius: 0 12px 12px 0;
+            margin: 14px 0;
+            font-size: 0.9rem;
+        }
+
+        .code-wrapper {
+            position: relative;
+            margin: 10px 0 14px;
+        }
+
+        .copy-code-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.2s;
+        }
+
+        .copy-code-btn:hover {
+            background: #0ea5e9;
+            color: white;
+        }
+
+        .code-block {
+            background: #0f172a;
+            color: #38bdf8;
+            padding: 16px;
+            padding-right: 75px;
+            border-radius: 12px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.84rem;
+            overflow-x: auto;
+            line-height: 1.6;
+        }
+
+        .code-comment { color: #94a3b8; }
+
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 0.88rem;
+        }
+
+        .spec-table th, .spec-table td {
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        .spec-table th {
+            background: var(--sky-light);
+            color: var(--sky-deep);
+        }
+
+        .box-panel {
+            background: var(--panel-bg);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            padding: 18px;
+            border-radius: 16px;
+            margin-top: 22px;
+        }
+
+        .form-group { margin-bottom: 12px; }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #7dd3fc;
+            background: var(--modal-bg);
+            color: var(--sky-deep);
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        .comment-item {
+            background: var(--modal-bg);
+            padding: 12px 15px;
+            border-radius: 12px;
+            margin-top: 10px;
+            border: 1px solid rgba(14, 165, 233, 0.25);
+        }
+
+        .comment-item strong { color: var(--sky-primary); font-size: 0.9rem; }
+        .comment-item p { font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; }
+
+        /* Quiz & Timer Styling */
+        .quiz-topbar {
+            position: sticky;
+            top: -10px;
+            z-index: 10;
+            background: var(--modal-bg);
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .timer-badge {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .timer-badge.danger {
+            background: #fee2e2;
+            color: #dc2626;
+            animation: blink 0.8s infinite;
+        }
+
+        .quiz-option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px 14px;
+            margin: 6px 0;
+            border-radius: 10px;
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            background: var(--modal-bg);
+            color: var(--sky-deep);
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .quiz-option:hover:not(:disabled) { background: var(--sky-light); }
+        .quiz-option.selected { background: #0ea5e9; color: white; border-color: #0ea5e9; }
+        .quiz-option.correct { background: #22c55e !important; color: white !important; border-color: #16a34a !important; }
+        .quiz-option.wrong { background: #ef4444 !important; color: white !important; border-color: #dc2626 !important; }
+
+        footer {
+            background: var(--nav-bg);
+            text-align: center;
+            padding: 1.8rem 5%;
+            border-top: 1px solid rgba(14, 165, 233, 0.2);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @keyframes pulseGlow {
+            from { transform: scale(1); filter: drop-shadow(0 0 2px #38bdf8); }
+            to { transform: scale(1.08); filter: drop-shadow(0 0 8px #0ea5e9); }
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.95rem; }
+        }
+    </style>
 </head>
 <body>
 
-<nav>
-<a class="logo" href="#">
-<img src="logo-tkj.png" alt="Logo TKJ">
-<span>Teknik Komputer Jaringan</span>
-</a>
-<div class="nav-actions">
-<button class="btn outline" onclick="bukaKuis()"><i class="fa-solid fa-brain"></i> Kuis</button>
-<button class="btn primary" onclick="bukaTambah()"><i class="fa-solid fa-plus"></i> Tambah Materi</button>
-<button class="btn outline" onclick="toggleTheme()" id="themeBtn"><i class="fa-solid fa-moon"></i></button>
-<span class="status" id="dbStatus">Menghubungkan...</span>
-</div>
-</nav>
+    <canvas id="network-canvas"></canvas>
 
-<section class="hero">
-<span class="tag"><i class="fa-solid fa-cloud"></i> GitHub • Supabase • Vercel</span>
-<h1>Portal Modul & Lab Praktikum TKJ</h1>
-<p>Tempat belajar, berbagi materi, mencatat hasil praktikum, dan menguji kemampuan jaringan komputer.</p>
-<div class="progress">
-<div class="progress-head">
-<span><i class="fa-solid fa-award"></i> Progres Praktikum Kamu</span>
-<span id="progressText">0 / 18 (0%)</span>
-</div>
-<div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div>
-</div>
-</section>
+    <!-- Navbar -->
+    <nav>
+        <a href="#" class="logo">
+        <img src="logo-tkj.png" alt="Logo TKJ" style="width: 36px; height: 36px; object-fit: contain; border-radius: 6px;">
+            <span>Teknik Komputer Jaringan<span style="color:#0ea5e9;">
+        </a>
+        <div class="nav-actions">
+            <button class="btn-outline" onclick="bukaModalKuis()">
+                <i class="fa-solid fa-brain"></i> Kuis
+            </button>
+            <button class="btn-primary" onclick="bukaModalTambah()">
+                <i class="fa-solid fa-plus"></i> Tambah Materi
+            </button>
+            <button class="btn-outline" onclick="toggleTheme()" id="themeBtn" title="Ganti Tema Siang/Malam">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <div class="badge-status" id="db-status">
+                <div class="dot" style="background:#f59e0b;"></div>
+                <span>Menghubungkan...</span>
+            </div>
+        </div>
+    </nav>
 
-<section class="controls">
-<div class="search">
-<input id="searchInput" type="search" placeholder="Cari materi MikroTik, IP, Ubuntu, Fiber Optik...">
-</div>
-<div class="filters">
-<button class="filter active" data-filter="all">Semua Materi</button>
-<button class="filter" data-filter="hardware">Hardware & OS</button>
-<button class="filter" data-filter="server">Linux & Server</button>
-<button class="filter" data-filter="network">Jaringan & Routing</button>
-</div>
-</section>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-tag"><i class="fa-solid fa-cloud"></i> Terintegrasi GitHub • Supabase • Vercel</div>
+        <h1>Portal Modul & Lab Praktikum TKJ</h1>
+        <p>Panduan praktikum lengkap mulai dari perakitan PC, instalasi Windows & Ubuntu Server, Web Server Apache/Nginx, routing MikroTik & Cisco, Fiber Optik, Kalkulator IP, hingga Kuis Interaktif.</p>
 
-<main class="container">
-<div class="grid" id="materiGrid"></div>
-</main>
+        <!-- Progress Bar Belajar -->
+        <div class="progress-container">
+            <div class="progress-header">
+                <span><i class="fa-solid fa-award" style="color:#0ea5e9;"></i> Progres Praktikum Kamu</span>
+                <span id="progressText">0 / 18 Materi Selesai (0%)</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+        </div>
+    </section>
 
-<div class="modal" id="detailModal">
-<div class="modal-box">
-<button class="close" onclick="tutupModal('detailModal')"><i class="fa-solid fa-xmark"></i></button>
-<span class="category" id="detailCategory"></span>
-<h2 class="modal-title" id="detailTitle"></h2>
-<div class="modal-content" id="detailContent"></div>
-<div class="panel">
-<h3><i class="fa-solid fa-comments"></i> Diskusi & Catatan Praktikum</h3>
-<div class="field"><input class="control" id="commentName" placeholder="Nama / Kelas"></div>
-<div class="field"><textarea class="control" id="commentText" rows="3" placeholder="Tulis pertanyaan atau catatan praktikum..."></textarea></div>
-<button class="btn primary" onclick="kirimKomentar()"><i class="fa-solid fa-paper-plane"></i> Kirim Catatan</button>
-<div id="commentList"></div>
-</div>
-</div>
-</div>
+    <!-- Search & Filter -->
+    <section class="controls">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Cari materi... (contoh: MikroTik, IP, Ubuntu, Fiber Optik, Cisco)">
+        </div>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all" id="btnAllMateri">Semua Materi</button>
+            <button class="filter-btn" data-filter="hardware">Hardware & OS</button>
+            <button class="filter-btn" data-filter="server">Linux & Server</button>
+            <button class="filter-btn" data-filter="network">Jaringan & Routing</button>
+        </div>
+    </section>
 
-<div class="modal" id="addModal">
-<div class="modal-box" style="max-width:600px">
-<button class="close" onclick="tutupModal('addModal')"><i class="fa-solid fa-xmark"></i></button>
-<span class="category">Panel Pengelolaan Materi</span>
-<h2 class="modal-title">Tambah Materi Baru</h2>
-<form id="materiForm">
-<div class="field"><label>PIN Admin</label><input class="control" type="password" id="adminPin" required></div>
-<div class="field"><label>Judul Materi</label><input class="control" id="newTitle" required></div>
-<div class="field">
-<label>Kategori</label>
-<select class="control" id="newCategory">
-<option value="hardware">Hardware & OS</option>
-<option value="server">Linux & Server</option>
-<option value="network">Jaringan & Routing</option>
-</select>
-</div>
-<div class="field"><label>Ringkasan</label><input class="control" id="newSummary" required></div>
-<div class="field"><label>Isi Materi (HTML diperbolehkan)</label><textarea class="control" id="newDetail" rows="7" required></textarea></div>
-<button class="btn primary" type="submit" style="width:100%">Simpan Materi</button>
-</form>
-</div>
-</div>
+    <!-- Grid Materi -->
+    <main class="container">
+        <div class="grid" id="materiGrid"></div>
+    </main>
 
-<div class="modal" id="quizModal">
-<div class="modal-box" style="max-width:720px">
-<button class="close" onclick="tutupKuis()"><i class="fa-solid fa-xmark"></i></button>
-<span class="category">10 Soal Acak • 2 Menit</span>
-<h2 class="modal-title">Kuis Kompetensi TKJ</h2>
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-<span id="quizStatus">Kerjakan sebelum waktu habis!</span>
-<span class="timer" id="timer">02:00</span>
-</div>
-<div id="quizContent"></div>
-</div>
-</div>
+    <!-- Modal Detail Materi + Komentar Supabase -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <button class="close-btn" onclick="tutupModal('modalOverlay')"><i class="fa-solid fa-xmark"></i></button>
+            <span class="category-badge" id="modalCategory">Kategori</span>
+            <h2 class="modal-title" id="modalTitle">Judul Materi</h2>
+            <div class="modal-content" id="modalBody"></div>
 
-<footer>Portal Belajar Teknik Komputer & Jaringan (TKJ) • Powered by Supabase</footer>
+            <!-- Fitur Diskusi / Komentar tersimpan di Supabase -->
+            <div class="box-panel">
+                <h4><i class="fa-solid fa-comments"></i> Diskusi & Catatan Praktikum (Supabase DB)</h4>
+                <div class="form-group" style="margin-top:10px;">
+                    <input type="text" id="namaKomentar" class="form-control" placeholder="Nama kamu / Kelas (contoh: Budi - XI TKJ 1)">
+                </div>
+                <div class="form-group">
+                    <textarea id="isiKomentar" class="form-control" rows="2" placeholder="Tulis pertanyaan atau catatan hasil praktikum..."></textarea>
+                </div>
+                <button class="btn-primary" onclick="kirimKomentar()"><i class="fa-solid fa-paper-plane"></i> Kirim Catatan</button>
+                <div id="daftarKomentar" style="margin-top:14px;"></div>
+            </div>
+        </div>
+    </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-// ==========================================
-// KONFIGURASI SUPABASE
-// ==========================================
-const SUPABASE_URL = "https://bmkzydojbfkiotqrvypm.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhbGciOiJIUzI1NiIsInJlZiI6ImJta3p5ZG9qYmZraW90cXJ2eXBtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyNDQzODksImV4cCI6MjExMDgyMDM4OX0.G1BswCoWHqp_WssZPnzaH5tliQrjiZzvKOqJiWOphiM";
-const ADMIN_PIN = "1234";
+    <!-- Modal Kuis Interaktif TKJ (Acak + Timer) -->
+    <div class="modal-overlay" id="modalKuisOverlay">
+        <div class="modal-box" style="max-width: 720px;">
+            <button class="close-btn" onclick="tutupModalKuis()"><i class="fa-solid fa-xmark"></i></button>
+            <span class="category-badge">Bank 25 Soal Acak • Waktu 2 Menit</span>
+            <h2 class="modal-title">Uji Kompetensi Praktikum TKJ</h2>
+            
+            <div class="quiz-topbar">
+                <span style="font-size:0.88rem; font-weight:600;" id="quizStatusText">10 Soal Acak • Jawab sebelum waktu habis!</span>
+                <div class="timer-badge" id="quizTimerDisplay">
+                    <i class="fa-solid fa-clock"></i> <span id="timerText">02:00</span>
+                </div>
+            </div>
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let supabaseAktif = false;
-let materi = [];
-let materiAktif = null;
-let filterAktif = "all";
-let progres = JSON.parse(localStorage.getItem("tkj_selesai") || "[]");
-let visitorId = localStorage.getItem("tkj_visitor_id");
+            <div id="quizContainer"></div>
+        </div>
+    </div>
 
-if(!visitorId){
-visitorId = crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random();
-localStorage.setItem("tkj_visitor_id",visitorId);
-}
+    <!-- Modal Tambah Materi Baru ke Supabase -->
+    <div class="modal-overlay" id="modalTambahOverlay">
+        <div class="modal-box" style="max-width: 560px;">
+            <button class="close-btn" onclick="tutupModal('modalTambahOverlay')"><i class="fa-solid fa-xmark"></i></button>
+            <span class="category-badge">Admin Panel • Supabase</span>
+            <h2 class="modal-title">Tambah Modul Materi Baru</h2>
+            <form id="formTambahMateri" onsubmit="simpanMateriBaru(event)">
+                <div class="form-group">
+                    <label>PIN Admin (Default: 1234)</label>
+                    <input type="password" id="pinAdmin" class="form-control" placeholder="Masukkan PIN 1234" required>
+                </div>
+                <div class="form-group">
+                    <label>Judul Materi</label>
+                    <input type="text" id="newJudul" class="form-control" placeholder="Contoh: 19. Konfigurasi Hotspot Voucher" required>
+                </div>
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <select id="newKategori" class="form-control">
+                        <option value="network">Jaringan & Routing</option>
+                        <option value="server">Linux & Server</option>
+                        <option value="hardware">Hardware & OS</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ringkasan Singkat</label>
+                    <input type="text" id="newRingkasan" class="form-control" placeholder="Penjelasan singkat materi..." required>
+                </div>
+                <div class="form-group">
+                    <label>Isi Panduan Lengkap (Bisa pakai tag HTML)</label>
+                    <textarea id="newDetail" class="form-control" rows="4" placeholder="<h4>Langkah Praktikum:</h4><ol><li>Langkah pertama...</li></ol>" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Simpan ke Database Supabase
+                </button>
+            </form>
+        </div>
+    </div>
 
-// ==========================================
-// DATA AWAL 18 MATERI
-// ==========================================
-const materiAwal = [
-{judul:"1. Instalasi Windows 10",kategori:"hardware",label_kategori:"Sistem Operasi",ikon:"fa-brands fa-windows",likes:12,ringkasan:"Pembuatan bootable USB Rufus, pengaturan BIOS/UEFI, partisi disk, dan instalasi driver.",detail:`<p>Instalasi Windows 10 merupakan kompetensi dasar TKJ.</p><h4>Persiapan</h4><ul><li>Siapkan ISO Windows 10, flashdisk minimal 8 GB, dan Rufus.</li><li>Buka Rufus, pilih flashdisk dan file ISO.</li><li>Pilih GPT untuk UEFI modern atau MBR untuk BIOS lama.</li></ul><h4>Proses Instalasi</h4><ol><li>Masuk BIOS/UEFI.</li><li>Atur USB sebagai boot pertama.</li><li>Pilih Install Now.</li><li>Pilih Custom Installation.</li><li>Tentukan partisi sistem dan lanjutkan instalasi.</li></ol><p>Setelah selesai, cek driver melalui Device Manager.</p>`},
-{judul:"2. Remote SSH Server",kategori:"server",label_kategori:"Administrasi Server",ikon:"fa-solid fa-terminal",likes:19,ringkasan:"Mengendalikan server Linux jarak jauh menggunakan SSH dan transfer file SCP.",detail:`<p>SSH adalah protokol untuk mengakses server secara jarak jauh melalui koneksi terenkripsi.</p><h4>Instalasi SSH Ubuntu</h4><div class="code-block">sudo apt update\nsudo apt install openssh-server -y\nsudo systemctl enable --now ssh\nsudo systemctl status ssh</div><h4>Mengakses Server</h4><div class="code-block">ip a\nssh username@192.168.10.50</div><h4>Transfer File</h4><div class="code-block">scp laporan.pdf username@192.168.10.50:/home/username/</div>`},
-{judul:"3. Oracle VirtualBox & Ubuntu",kategori:"server",label_kategori:"Virtualisasi",ikon:"fa-brands fa-ubuntu",likes:15,ringkasan:"Membuat mesin virtual, instalasi Ubuntu, dan memahami mode jaringan VirtualBox.",detail:`<p>VirtualBox digunakan untuk menjalankan sistem operasi virtual di dalam komputer.</p><h4>Langkah Membuat VM</h4><ol><li>Buka VirtualBox dan pilih New.</li><li>Masukkan nama Ubuntu Server.</li><li>Atur RAM minimal 2 GB jika perangkat mendukung.</li><li>Buat virtual hard disk.</li><li>Pilih file ISO Ubuntu dan jalankan VM.</li></ol><h4>Mode Jaringan</h4><ul><li><b>NAT:</b> VM menggunakan koneksi internet host.</li><li><b>Bridged:</b> VM terhubung langsung ke jaringan fisik.</li><li><b>Host-Only:</b> komunikasi host dengan VM.</li><li><b>Internal:</b> komunikasi antar-VM.</li></ul>`},
-{judul:"4. Web Server Apache2",kategori:"server",label_kategori:"Web Server",ikon:"fa-solid fa-globe",likes:24,ringkasan:"Instalasi Apache2, direktori web, VirtualHost, dan dukungan PHP.",detail:`<p>Apache2 adalah web server untuk melayani halaman web melalui HTTP.</p><h4>Instalasi</h4><div class="code-block">sudo apt update\nsudo apt install apache2 php libapache2-mod-php -y\nsudo systemctl status apache2</div><h4>Direktori Penting</h4><ul><li><code>/var/www/html/</code> tempat file website.</li><li><code>/etc/apache2/sites-available/</code> konfigurasi VirtualHost.</li><li><code>/var/log/apache2/</code> file log.</li></ul>`},
-{judul:"5. Cara Ganti IP di Windows",kategori:"network",label_kategori:"Konfigurasi IP",ikon:"fa-solid fa-ethernet",likes:10,ringkasan:"Mengatur IP Static dan DHCP melalui Network Connections dan CMD.",detail:`<p>IP Static digunakan untuk memberikan alamat IP secara manual pada perangkat.</p><h4>Melalui GUI</h4><ol><li>Tekan Windows + R.</li><li>Ketik <code>ncpa.cpl</code>.</li><li>Klik kanan Ethernet lalu Properties.</li><li>Pilih IPv4.</li><li>Masukkan IP, subnet mask, gateway, dan DNS.</li></ol><h4>Contoh CMD</h4><div class="code-block">netsh interface ip set address name="Ethernet" static 192.168.10.2 255.255.255.0 192.168.10.1\nnetsh interface ip set dns name="Ethernet" static 8.8.8.8</div>`},
-{judul:"6. Rakit Kabel LAN (UTP)",kategori:"network",label_kategori:"Infrastruktur Fisik",ikon:"fa-solid fa-plug",likes:31,ringkasan:"Standar kabel T568A dan T568B, crimping RJ45, dan pengujian LAN Tester.",detail:`<p>Kabel UTP digunakan untuk menghubungkan perangkat dalam jaringan lokal.</p><h4>Urutan T568B</h4><ol><li>Putih Oranye</li><li>Oranye</li><li>Putih Hijau</li><li>Biru</li><li>Putih Biru</li><li>Hijau</li><li>Putih Cokelat</li><li>Cokelat</li></ol><h4>Jenis Kabel</h4><ul><li>Straight: kedua ujung menggunakan standar yang sama.</li><li>Crossover: satu ujung T568A dan satu ujung T568B.</li></ul><p>Uji hasil crimping menggunakan LAN Tester.</p>`},
-{judul:"7. File Manajemen & Hak Akses",kategori:"server",label_kategori:"Sistem File Linux",ikon:"fa-solid fa-folder-tree",likes:14,ringkasan:"Struktur direktori Linux, manipulasi file, chmod, dan chown.",detail:`<p>Linux menggunakan perintah terminal untuk mengelola file dan direktori.</p><div class="code-block">mkdir folder_baru\ncp file.txt salinan.txt\nmv lama.txt baru.txt\nls -la\npwd</div><h4>Hak Akses</h4><p>Read = 4, Write = 2, Execute = 1.</p><div class="code-block">sudo chmod 755 /var/www/html\nsudo chown -R www-data:www-data /var/www/html</div>`},
-{judul:"8. Rakit PC (Hardware)",kategori:"hardware",label_kategori:"Perakitan Komputer",ikon:"fa-solid fa-microchip",likes:22,ringkasan:"K3 perakitan PC, pemasangan CPU, RAM, motherboard, PSU, dan kabel front panel.",detail:`<p>Perakitan komputer harus dilakukan dengan hati-hati dan memperhatikan prosedur K3.</p><h4>Urutan Perakitan</h4><ol><li>Siapkan motherboard dan casing.</li><li>Pasang CPU sesuai tanda pada soket.</li><li>Pasang RAM pada slot yang sesuai.</li><li>Pasang motherboard ke casing.</li><li>Pasang PSU dan kabel daya.</li><li>Hubungkan kabel front panel seperti POWER SW dan RESET SW.</li><li>Periksa kembali sebelum menyalakan PC.</li></ol>`},
-{judul:"9. Konfigurasi Dasar MikroTik",kategori:"network",label_kategori:"RouterOS",ikon:"fa-solid fa-router",likes:45,ringkasan:"Konfigurasi DHCP Client, IP LAN, DNS, NAT Masquerade, dan DHCP Server melalui Winbox.",detail:`<p>MikroTik digunakan untuk mengatur routing, bandwidth, hotspot, dan firewall.</p><h4>Konfigurasi melalui Terminal</h4><div class="code-block">/system identity set name="Router-Lab-TKJ"\n/ip dhcp-client add interface=ether1 disabled=no\n/ip address add address=192.168.50.1/24 interface=ether2\n/ip dns set servers=8.8.8.8,1.1.1.1 allow-remote-requests=yes\n/ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade</div><p>Selanjutnya buka IP &gt; DHCP Server &gt; DHCP Setup dan pilih interface LAN.</p>`},
-{judul:"10. Cisco Packet Tracer & CLI",kategori:"network",label_kategori:"Cisco IOS",ikon:"fa-solid fa-diagram-project",likes:27,ringkasan:"Navigasi Cisco IOS, konfigurasi interface, VLAN, trunking, dan static routing.",detail:`<p>Cisco IOS dikonfigurasi melalui Command Line Interface (CLI).</p><h4>Konfigurasi Router</h4><div class="code-block">enable\nconfigure terminal\nhostname R1-TKJ\ninterface gigabitEthernet 0/0\nip address 192.168.10.1 255.255.255.0\nno shutdown\nexit\nwrite memory</div><h4>Konfigurasi VLAN</h4><div class="code-block">vlan 10\nname LAB_TKJ_1\nexit\ninterface fastEthernet 0/1\nswitchport mode access\nswitchport access vlan 10</div>`},
-{judul:"11. Web Server Nginx & Cloud",kategori:"server",label_kategori:"Web Server Modern",ikon:"fa-solid fa-server",likes:16,ringkasan:"Instalasi Nginx, konfigurasi web server, dan Reverse Proxy.",detail:`<p>Nginx merupakan web server yang juga dapat digunakan sebagai Reverse Proxy.</p><div class="code-block">sudo apt update\nsudo apt install nginx -y\nsudo systemctl status nginx</div><h4>Konfigurasi Reverse Proxy</h4><div class="code-block">location / {\n    proxy_pass http://127.0.0.1:3000;\n    proxy_set_header Host $host;\n}</div>`},
-{judul:"12. Tunnel Link Cloudflare & Ngrok",kategori:"network",label_kategori:"Tunneling",ikon:"fa-solid fa-shield-halved",likes:29,ringkasan:"Mengenal tunnel untuk mengakses layanan lokal melalui alamat publik.",detail:`<p>Tunnel membuat koneksi dari server lokal menuju layanan cloud sehingga layanan dapat diakses melalui alamat publik.</p><h4>Contoh Cloudflare Tunnel</h4><div class="code-block">cloudflared tunnel --url http://localhost:80</div><h4>Contoh Ngrok</h4><div class="code-block">ngrok http 80</div><p>Gunakan layanan tunnel hanya untuk server yang kamu miliki atau mendapat izin untuk dikelola.</p>`},
-{judul:"13. Cara Hitung IP & Subnetting",kategori:"network",label_kategori:"Kalkulator IP",ikon:"fa-solid fa-calculator",likes:52,ringkasan:"Menghitung subnet mask, Network ID, Broadcast ID, dan jumlah host.",detail:`<p>Subnetting membagi jaringan menjadi beberapa jaringan yang lebih kecil.</p><h4>Contoh Prefix /26</h4><ul><li>Subnet Mask: 255.255.255.192</li><li>Jumlah host valid: 62</li><li>Blok subnet: 64</li></ul><div class="panel"><h3>Kalkulator IPv4</h3><div class="field"><label>Alamat IP</label><input class="control" id="calcIp" value="192.168.1.10"></div><div class="field"><label>Prefix CIDR</label><select class="control" id="calcCidr"><option>24</option><option>25</option><option selected>26</option><option>27</option><option>28</option><option>29</option><option>30</option></select></div><button class="btn primary" onclick="hitungSubnet()">Hitung</button><div id="calcResult" style="margin-top:12px"></div></div>`},
-{judul:"14. DNS Server Bind9",kategori:"server",label_kategori:"Layanan Jaringan",ikon:"fa-solid fa-address-book",likes:18,ringkasan:"Instalasi Bind9, Forward Zone, Reverse Zone, dan pengujian DNS.",detail:`<p>DNS menerjemahkan nama domain menjadi alamat IP.</p><h4>Instalasi Bind9</h4><div class="code-block">sudo apt update\nsudo apt install bind9 bind9utils dnsutils -y\nsudo named-checkconf\nsudo systemctl restart bind9</div><h4>Pengujian</h4><div class="code-block">nslookup smktkj.sch.id 127.0.0.1</div>`},
-{judul:"15. Keamanan Jaringan & Firewall",kategori:"network",label_kategori:"Network Security",ikon:"fa-solid fa-lock",likes:21,ringkasan:"Mengenal firewall Linux UFW dan MikroTik serta fungsi filter jaringan.",detail:`<p>Firewall membantu mengatur lalu lintas jaringan dan membatasi akses yang tidak diizinkan.</p><h4>Contoh UFW</h4><div class="code-block">sudo ufw status\nsudo ufw allow 22/tcp\nsudo ufw allow 80/tcp</div><h4>MikroTik</h4><p>Firewall MikroTik memiliki chain input, forward, dan output. Aturan harus disusun dengan hati-hati agar koneksi administrasi tidak terputus.</p>`},
-{judul:"16. Fiber Optik & Splicing",kategori:"network",label_kategori:"Infrastruktur Optik",ikon:"fa-solid fa-wave-square",likes:33,ringkasan:"Mengenal kabel fiber optik, alat kerja, Fusion Splicer, OPM, dan OTDR.",detail:`<p>Fiber optik mengirimkan data menggunakan cahaya melalui serat kaca atau plastik.</p><h4>Peralatan Fiber Optik</h4><ul><li>Fiber Stripper: mengupas lapisan kabel.</li><li>Fiber Cleaver: memotong serat optik.</li><li>Fusion Splicer: menyambungkan serat optik.</li><li>OPM: mengukur daya optik.</li><li>OTDR: menganalisis jalur dan gangguan serat optik.</li></ul>`},
-{judul:"17. VoIP & Asterisk Server",kategori:"server",label_kategori:"Komunikasi Data",ikon:"fa-solid fa-phone-volume",likes:17,ringkasan:"Membangun server telepon IP menggunakan Asterisk dan protokol SIP.",detail:`<p>VoIP memungkinkan komunikasi suara melalui jaringan IP.</p><h4>Instalasi Asterisk</h4><div class="code-block">sudo apt update\nsudo apt install asterisk -y\nsudo systemctl status asterisk</div><p>Konfigurasi ekstensi dilakukan melalui file konfigurasi Asterisk. Pengujian dapat menggunakan aplikasi softphone yang sesuai.</p>`},
-{judul:"18. Troubleshooting Jaringan",kategori:"network",label_kategori:"Diagnosa Jaringan",ikon:"fa-solid fa-stethoscope",likes:26,ringkasan:"Diagnosa jaringan menggunakan ping, tracert, nslookup, ipconfig, dan arp.",detail:`<p>Troubleshooting dilakukan secara bertahap mulai dari kabel, alamat IP, gateway, DNS, hingga aplikasi.</p><h4>Perintah Diagnosa</h4><div class="code-block">ipconfig /all\nping 192.168.1.1\ntracert 8.8.8.8\nnslookup google.com\narp -a</div><h4>Pesan Error</h4><ul><li>Reply: perangkat tujuan merespons.</li><li>Request Timed Out: tidak ada balasan dalam batas waktu.</li><li>Destination Host Unreachable: perangkat tidak menemukan jalur menuju tujuan.</li></ul>`}
-];
+    <footer>
+        <p>Portal Belajar <span>Teknik Komputer & Jaringan (TKJ)</span> • Powered by HTML5, Supabase & Vercel</p>
+    </footer>
 
-// ==========================================
-// BANK SOAL KUIS
-// ==========================================
-const bankSoal = [
-{q:"Susunan pin 1 dan 2 kabel T568B adalah...",o:["Putih Oranye - Oranye","Putih Hijau - Hijau","Putih Biru - Biru","Oranye - Putih Oranye"],a:0},
-{q:"Jumlah host valid prefix /26 adalah...",o:["62","30","126","254"],a:0},
-{q:"Fungsi NAT masquerade MikroTik adalah...",o:["Menerjemahkan alamat IP sumber","Membuat VLAN","Menghapus DHCP","Mengganti DNS"],a:0},
-{q:"Mode VirtualBox agar VM mendapat IP dari router fisik adalah...",o:["Bridged","NAT","Internal","Host-Only"],a:0},
-{q:"Port default SSH adalah...",o:["22","80","443","53"],a:0},
-{q:"Skema partisi UEFI modern adalah...",o:["GPT","MBR","EXT4","FAT16"],a:0},
-{q:"Perintah Run untuk Network Connections adalah...",o:["ncpa.cpl","devmgmt.msc","msconfig","services.msc"],a:0},
-{q:"Direktori web default Apache Ubuntu adalah...",o:["/var/www/html","/etc/apache2","/home/www","/usr/local"],a:0},
-{q:"Kabel crossover umumnya menghubungkan perangkat...",o:["Sejenis","Berbeda jenis","Fiber optik","Server cloud"],a:0},
-{q:"chmod 755 memberi owner hak akses...",o:["rwx","rw-","r-x","r--"],a:0},
-{q:"Perintah mengaktifkan interface Cisco adalah...",o:["no shutdown","enable interface","ip up","active port"],a:0},
-{q:"Subnet mask /27 adalah...",o:["255.255.255.224","255.255.255.192","255.255.255.240","255.255.255.128"],a:0},
-{q:"Alat penyambung serat optik adalah...",o:["Fusion Splicer","Cleaver","OPM","LAN Tester"],a:0},
-{q:"DNS Server yang umum digunakan di Ubuntu adalah...",o:["Bind9","OpenSSH","Apache2","Asterisk"],a:0},
-{q:"Request Timed Out berarti...",o:["Tidak ada balasan dari tujuan","Koneksi pasti berhasil","DNS berhasil","IP berubah"],a:0},
-{q:"Perintah melihat IP Linux adalah...",o:["ip a","ls -la","chmod","pwd"],a:0},
-{q:"Port SIP yang umum digunakan adalah...",o:["5060","22","80","443"],a:0},
-{q:"Chain MikroTik untuk trafik yang melewati router adalah...",o:["forward","input","output","prerouting"],a:0},
-{q:"Cloudflare Tunnel digunakan untuk...",o:["Membuka akses layanan lokal melalui tunnel","Membagi IP DHCP","Mengukur kabel","Mengganti RAM"],a:0},
-{q:"Kabel tombol daya casing adalah...",o:["POWER SW","HDD LED","SPEAKER","SATA"],a:0},
-{q:"Perintah simpan konfigurasi Cisco adalah...",o:["write memory","reload","shutdown","show version"],a:0},
-{q:"Jumlah host valid prefix /30 adalah...",o:["2","4","6","14"],a:0},
-{q:"Perintah melacak jalur di Windows adalah...",o:["tracert","ipconfig","netsh","arp"],a:0},
-{q:"Alat ukur daya optik adalah...",o:["OPM","LAN Tester","Multimeter","Crimping"],a:0},
-{q:"Perintah transfer file melalui SSH adalah...",o:["scp","mkdir","rm","ping"],a:0}
-];
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-// ==========================================
-// FUNGSI DASAR DAN DATABASE
-// ==========================================
-function statusDB(teks,warna="#22c55e"){
-document.getElementById("dbStatus").innerHTML=`<span style="color:${warna}">●</span> ${teks}`;
-}
+    <script>
+        // ========================================================
+        // 1. KONFIGURASI SUPABASE
+        // ========================================================
+        const SUPABASE_URL = 'https://bmkzydojbfkiotqrvypm.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJta3p5ZG9qYmZraW90cXJ2eXBtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyNDQzODksImV4cCI6MjExMDgyMDM4OX0.G1BswCoWHqp_WssZPnzaH5tliQrjiZzvKOqJiWOphiM';
+        const ADMIN_PIN = '1234';
 
-async function koneksiDatabase(){
-try{
-const {data,error}=await db.from("materi_tkj").select("*").order("id",{ascending:true});
-if(error) throw error;
-supabaseAktif=true;
-if(!data || data.length===0){
-const {data:hasil,error:errInsert}=await db.from("materi_tkj").insert(materiAwal).select();
-if(errInsert) throw errInsert;
-materi=hasil || [];
-}else{
-materi=data;
-}
-statusDB("Supabase Aktif");
-renderMateri();
-updateProgress();
-}catch(error){
-console.error(error);
-supabaseAktif=false;
-materi=materiAwal.map((item,index)=>({...item,id:index+1}));
-statusDB("Mode Lokal", "#f59e0b");
-renderMateri();
-updateProgress();
-}
-}
+        let supabaseClient = null;
+        let isSupabaseReady = false;
 
-function escapeHTML(value){
-return String(value ?? "").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-}[char]));
-}
+        if (SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PROJECT-KAMU')) {
+            supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            isSupabaseReady = true;
+            document.getElementById('db-status').innerHTML = `<div class="dot"></div><span>Supabase Cloud Aktif</span>`;
+        }
 
-function renderMateri(){
-const grid=document.getElementById("materiGrid");
-const keyword=document.getElementById("searchInput").value.toLowerCase();
-const filtered=materi.filter(item=>{
-const cocokKategori=filterAktif==="all" || item.kategori===filterAktif;
-const cocokKata=(item.judul||"").toLowerCase().includes(keyword) ||
-(item.ringkasan||"").toLowerCase().includes(keyword);
-return cocokKategori && cocokKata;
-});
-if(!filtered.length){
-grid.innerHTML='<div class="empty">Materi tidak ditemukan.</div>';
-return;
-}
-grid.innerHTML=filtered.map(item=>{
-const selesai=progres.includes(String(item.id)) || progres.includes(item.id);
-return `
-<div class="card ${selesai?"completed":""}">
-<div>
-<div class="card-head">
-<div class="icon-box"><i class="${escapeHTML(item.ikon||"fa-solid fa-book")}"></i></div>
-<span class="category">${escapeHTML(item.label_kategori||item.kategori||"Materi")}</span>
-</div>
-<h3>${escapeHTML(item.judul)}</h3>
-<p>${escapeHTML(item.ringkasan)}</p>
-</div>
-<div class="card-footer">
-<button class="read" onclick="bukaDetail('${String(item.id)}')">Baca Lengkap <i class="fa-solid fa-arrow-right"></i></button>
-<div class="card-actions">
-<button class="small-btn ${selesai?"done":""}" onclick="toggleSelesai('${String(item.id)}')"><i class="fa-solid fa-check"></i> ${selesai?"Selesai":"Tandai"}</button>
-<button class="small-btn" onclick="tambahLike('${String(item.id)}')"><i class="fa-solid fa-heart" style="color:#ef4444"></i> ${Number(item.likes)||0}</button>
-</div>
-</div>
-<div style="display:flex;gap:7px;margin-top:10px">
-<button class="small-btn" style="flex:1" onclick="editMateri('${String(item.id)}')"><i class="fa-solid fa-pen"></i> Edit</button>
-<button class="small-btn" style="flex:1" onclick="hapusMateri('${String(item.id)}')"><i class="fa-solid fa-trash"></i> Hapus</button>
-</div>
-</div>`;
-}).join("");
-}
+        // ========================================================
+        // 2. DATA MATERI TKJ LENGKAP & UNIK (18 MODUL)
+        // ========================================================
+        let dataMateriTKJ = [
+            {
+                id: 1, likes: 12,
+                judul: "1. Instalasi Windows 10",
+                kategori: "hardware",
+                label_kategori: "Sistem Operasi",
+                ikon: "fa-brands fa-windows",
+                ringkasan: "Pembuatan bootable USB Rufus (GPT/MBR), pengaturan BIOS/UEFI, partisi disk aman, dan instalasi driver pasca-install.",
+                detail: `
+                    <p>Instalasi sistem operasi Windows 10 merupakan kompetensi dasar wajib dalam TKJ sebelum melakukan konfigurasi jaringan pada komputer client.</p>
+                    <h4>1. Persiapan Alat & Pembuatan Bootable USB:</h4>
+                    <ul>
+                        <li>Siapkan file <strong>ISO Windows 10 (64-bit)</strong>, Flashdisk minimal <strong>8 GB</strong> (pastikan kosong karena akan diformat), dan aplikasi <strong>Rufus</strong>.</li>
+                        <li>Buka Rufus > pilih <em>Device</em> (Flashdisk) > klik <em>SELECT</em> dan pilih file ISO Windows 10.</li>
+                        <li>Pada bagian <strong>Partition Scheme</strong>: pilih <strong>GPT</strong> (Target system: UEFI) untuk laptop/PC keluaran baru, atau pilih <strong>MBR</strong> (Target system: BIOS/UEFI-CSM) untuk komputer lama.</li>
+                        <li>Klik <strong>START</strong> dan tunggu hingga bar status berwarna hijau penuh (<em>READY</em>).</li>
+                    </ul>
+                    <h4>2. Pengaturan BIOS/UEFI & Proses Instalasi:</h4>
+                    <ol>
+                        <li>Colokkan flashdisk ke port USB PC, nyalakan komputer lalu tekan berulang tombol BIOS (umumnya <strong>F2, DEL, F10, atau ESC</strong> tergantung merek motherboard).</li>
+                        <li>Masuk ke tab <strong>Boot</strong>, geser posisi <em>USB Flashdisk / UEFI USB</em> ke urutan paling atas (<strong>Boot Option #1</strong>), lalu tekan <strong>F10 > Yes</strong> untuk menyimpan.</li>
+                        <li>Setelah muncul logo Windows, atur <em>Time and currency format</em> ke <strong>Indonesian (Indonesia)</strong> > klik <strong>Next</strong> > <strong>Install Now</strong>.</li>
+                        <li>Klik <em>I don't have a product key</em> > pilih edisi <strong>Windows 10 Pro</strong> > centang <em>I accept the license terms</em>.</li>
+                        <li>Pilih jenis instalasi <strong>Custom: Install Windows only (advanced)</strong>.</li>
+                        <li><strong>Manajemen Partisi:</strong> Jika harddisk baru, klik <em>New</em> lalu tentukan ukuran partisi sistem C: (misal <code>80000</code> MB = ±80 GB), sisanya buat partisi Data D:. Pilih partisi utama (Primary), lalu klik <strong>Next</strong>.</li>
+                        <li>Tunggu proses penyalinan file hingga PC restart otomatis (cabut flashdisk saat restart agar tidak mengulang dari awal).</li>
+                    </ol>
+                    <div class="info-callout">
+                        <strong>Pasca-Instalasi:</strong> Lakukan pengecekan di <em>Device Manager</em> (<code>devmgmt.msc</code>) untuk memastikan seluruh driver VGA, Audio, dan Ethernet/Wi-Fi sudah terinstal tanpa tanda seru kuning.
+                    </div>`
+            },
+            {
+                id: 2, likes: 19,
+                judul: "2. Remote SSH Server",
+                kategori: "server",
+                label_kategori: "Administrasi Server",
+                ikon: "fa-solid fa-terminal",
+                ringkasan: "Mengendalikan server Linux jarak jauh via protokol terenkripsi SSH (Port 22), transfer file SCP, dan hardening keamanan.",
+                detail: `
+                    <p><strong>SSH (Secure Shell)</strong> adalah protokol jaringan kriptografi yang memungkinkan administrator mengendalikan server berbasis teks (CLI) dari jarak jauh melalui jaringan dengan jalur terenkripsi.</p>
+                    <h4>1. Instalasi & Aktivasi OpenSSH di Ubuntu/Debian:</h4>
+                    <div class="code-block"><span class="code-comment"># Update repository dan install paket openssh-server</span><br>sudo apt update && sudo apt install openssh-server -y<br><br><span class="code-comment"># Pastikan layanan SSH berjalan otomatis saat boot</span><br>sudo systemctl enable --now ssh<br>sudo systemctl status ssh</div>
+                    <h4>2. Cara Remote dari Komputer Client:</h4>
+                    <ol>
+                        <li>Cek alamat IP server menggunakan perintah <code>ip a</code> (misal didapat IP <code>192.168.10.50</code>).</li>
+                        <li>Dari Windows (CMD/PowerShell/PuTTY) atau Terminal Linux client, jalankan perintah koneksi:</li>
+                    </ol>
+                    <div class="code-block"><span class="code-comment"># Format: ssh username_server@ip_address_server</span><br>ssh adminserver@192.168.10.50</div>
+                    <h4>3. Transfer File Aman via SCP & Hardening Keamanan:</h4>
+                    <div class="code-block"><span class="code-comment"># Mengirim file dari laptop client ke folder home server</span><br>scp laporan.pdf adminserver@192.168.10.50:/home/adminserver/<br><br><span class="code-comment"># Mengubah port default 22 menjadi 2222 demi keamanan</span><br>sudo nano /etc/ssh/sshd_config<br>sudo systemctl restart ssh</div>`
+            },
+            {
+                id: 3, likes: 15,
+                judul: "3. Oracle VirtualBox & Ubuntu",
+                kategori: "server",
+                label_kategori: "Virtualisasi",
+                ikon: "fa-brands fa-ubuntu",
+                ringkasan: "Membuat mesin virtual (VM), memahami 4 mode jaringan VirtualBox (NAT, Bridged, Host-Only, Internal), dan instalasi Ubuntu.",
+                detail: `
+                    <p><strong>Oracle VM VirtualBox</strong> adalah perangkat lunak virtualisasi yang memungkinkan kita menjalankan sistem operasi seperti Ubuntu Server, Debian, maupun MikroTik CHR di dalam Windows tanpa mempartisi ulang harddisk asli.</p>
+                    <h4>1. Spesifikasi Pembuatan Virtual Machine (VM):</h4>
+                    <ol>
+                        <li>Buka VirtualBox > klik <strong>New</strong>. Beri nama VM (contoh: <code>Ubuntu-Server-Lab</code>), arahkan ke file ISO Ubuntu, dan centang <em>Skip Unattended Installation</em>.</li>
+                        <li><strong>Hardware:</strong> Alokasikan Base Memory (RAM) minimal <strong>2048 MB (2 GB)</strong> dan Processor <strong>2 CPU</strong>.</li>
+                        <li><strong>Virtual Hard Disk:</strong> Pilih <em>Create a Virtual Hard Disk Now</em> dengan ukuran minimal <strong>25 GB</strong> (tipe VDI).</li>
+                    </ol>
+                    <h4>2. Memahami Mode Jaringan VirtualBox:</h4>
+                    <table class="spec-table">
+                        <tr><th>Mode Network</th><th>Fungsi & Cara Kerja</th><th>Kapan Digunakan?</th></tr>
+                        <tr><td><strong>NAT</strong></td><td>VM mendapat internet dari host (IP 10.0.2.15), tidak bisa di-ping dari luar.</td><td>Saat <code>apt update</code> / install paket.</td></tr>
+                        <tr><td><strong>Bridged Adapter</strong></td><td>VM dianggap perangkat fisik baru yang meminta IP ke Router/Wi-Fi lab.</td><td>Saat praktik SSH & Web Server LAN.</td></tr>
+                        <tr><td><strong>Host-Only Adapter</strong></td><td>Jaringan privat antara Laptop Host dan VM tanpa butuh internet.</td><td>Praktikum mandiri offline di laptop.</td></tr>
+                        <tr><td><strong>Internal Network</strong></td><td>Jaringan terisolasi khusus antar sesama VM saja.</td><td>Simulasi topologi MikroTik + Client VM.</td></tr>
+                    </table>`
+            },
+            {
+                id: 4, likes: 24,
+                judul: "4. Web Server Apache2",
+                kategori: "server",
+                label_kategori: "Web Server",
+                ikon: "fa-solid fa-globe",
+                ringkasan: "Instalasi Apache2 di Ubuntu, struktur direktori /var/www/html, konfigurasi VirtualHost domain, dan dukungan PHP.",
+                detail: `
+                    <p><strong>Apache HTTP Server (Apache2)</strong> adalah web server open-source yang bertugas melayani permintaan halaman web melalui protokol HTTP (Port 80) dan HTTPS (Port 443).</p>
+                    <h4>1. Instalasi Apache2 & Modul PHP di Ubuntu:</h4>
+                    <div class="code-block">sudo apt update<br>sudo apt install apache2 php libapache2-mod-php -y<br>sudo ufw allow 'Apache Full'<br>sudo systemctl status apache2</div>
+                    <h4>2. Struktur Direktori Penting Apache2:</h4>
+                    <ul>
+                        <li><code>/var/www/html/</code> : Direktori <em>DocumentRoot</em> default tempat menyimpan file HTML/PHP website.</li>
+                        <li><code>/etc/apache2/sites-available/</code> : Tempat menyimpan file konfigurasi VirtualHost (domain).</li>
+                        <li><code>/var/log/apache2/error.log</code> : File log untuk melacak penyebab jika website error.</li>
+                    </ul>
+                    <h4>3. Konfigurasi VirtualHost Baru:</h4>
+                    <div class="code-block">sudo mkdir -p /var/www/portaltkj<br>sudo cp /etc/apache2/sites-available/000-default.conf /etc/apache2/sites-available/portaltkj.conf<br>sudo a2ensite portaltkj.conf<br>sudo systemctl reload apache2</div>`
+            },
+            {
+                id: 5, likes: 10,
+                judul: "5. Cara Ganti IP di Windows",
+                kategori: "network",
+                label_kategori: "Konfigurasi IP",
+                ikon: "fa-solid fa-ethernet",
+                ringkasan: "Mengatur IP Address Static dan DHCP pada Windows 10/11 via Control Panel (ncpa.cpl) dan skrip CMD Netsh.",
+                detail: `
+                    <p>Mengatur alamat IP secara manual (<strong>Static IP</strong>) sangat penting saat menghubungkan komputer ke router, switch, atau server lokal tanpa DHCP.</p>
+                    <h4>1. Metode GUI melalui Network Connections (ncpa.cpl):</h4>
+                    <ol>
+                        <li>Tekan <strong>Windows + R</strong>, ketik <code>ncpa.cpl</code> lalu tekan <strong>Enter</strong>.</li>
+                        <li>Klik kanan pada adapter <strong>Ethernet</strong> atau <strong>Wi-Fi</strong> > pilih <strong>Properties</strong>.</li>
+                        <li>Klik dua kali pada <strong>Internet Protocol Version 4 (TCP/IPv4)</strong>.</li>
+                        <li>Pilih <strong>Use the following IP address</strong>: IP <code>192.168.10.2</code>, Subnet Mask <code>255.255.255.0</code>, Gateway <code>192.168.10.1</code>, DNS <code>8.8.8.8</code>.</li>
+                    </ol>
+                    <h4>2. Metode Cepat via Command Prompt (CMD Administrator):</h4>
+                    <div class="code-block">netsh interface ip set address name="Ethernet" static 192.168.10.2 255.255.255.0 192.168.10.1<br>netsh interface ip set dns name="Ethernet" static 8.8.8.8</div>`
+            },
+            {
+                id: 6, likes: 31,
+                judul: "6. Rakit Kabel LAN (UTP)",
+                kategori: "network",
+                label_kategori: "Infrastruktur Fisik",
+                ikon: "fa-solid fa-plug",
+                ringkasan: "Standar internasional TIA/EIA-568B (Straight) dan 568A (Crossover), teknik crimping RJ45 presisi, dan pengujian LAN Tester.",
+                detail: `
+                    <p>Kabel <strong>UTP (Unshielded Twisted Pair)</strong> Cat5e/Cat6 adalah media transmisi utama pada jaringan lokal (LAN) menggunakan konektor <strong>RJ45</strong>.</p>
+                    <h4>1. Susunan Warna Standar Internasional:</h4>
+                    <table class="spec-table">
+                        <tr><th>Pin RJ45</th><th>Standar T568B (Straight)</th><th>Standar T568A (Ujung 1 Crossover)</th></tr>
+                        <tr><td><strong>Pin 1 - 2</strong></td><td>Putih Oranye, Oranye</td><td>Putih Hijau, Hijau</td></tr>
+                        <tr><td><strong>Pin 3 - 4</strong></td><td>Putih Hijau, Biru</td><td>Putih Oranye, Biru</td></tr>
+                        <tr><td><strong>Pin 5 - 6</strong></td><td>Putih Biru, Hijau</td><td>Putih Biru, Oranye</td></tr>
+                        <tr><td><strong>Pin 7 - 8</strong></td><td>Putih Cokelat, Cokelat</td><td>Putih Cokelat, Cokelat</td></tr>
+                    </table>
+                    <h4>2. Penggunaan & Teknik Crimping:</h4>
+                    <ul>
+                        <li><strong>Straight (T568B - T568B):</strong> Untuk perangkat berbeda jenis (PC ke Switch, Switch ke Router).</li>
+                        <li><strong>Crossover (T568A - T568B):</strong> Untuk perangkat sejenis (PC ke PC).</li>
+                        <li>Masukkan kabel ke RJ45 dengan <strong>klip pengunci menghadap ke bawah</strong> hingga tembaga menyentuh ujung depan, jepit kuat dengan tang crimping, lalu uji memakai <strong>LAN Tester</strong> (lampu 1–8 menyala berurutan).</li>
+                    </ul>`
+            },
+            {
+                id: 7, likes: 14,
+                judul: "7. File Manajemen & Hak Akses",
+                kategori: "server",
+                label_kategori: "Sistem File Linux",
+                ikon: "fa-solid fa-folder-tree",
+                ringkasan: "Struktur direktori FHS Linux, perintah manipulasi file CLI, manajemen kepemilikan chown, dan perhitungan izin chmod.",
+                detail: `
+                    <p>Penguasaan navigasi direktori CLI dan izin akses (<em>File Permissions</em>) sangat penting saat mengelola server Linux.</p>
+                    <h4>1. Perintah Dasar Manipulasi File & Direktori:</h4>
+                    <div class="code-block">mkdir -p proyek/web/assets    <span class="code-comment"># Membuat folder bertingkat</span><br>cp -r proyek/ backup_proyek/  <span class="code-comment"># Menyalin folder & isinya</span><br>mv lama.txt baru.txt          <span class="code-comment"># Memindah / rename file</span><br>rm -rf backup_proyek/         <span class="code-comment"># Menghapus folder secara paksa</span></div>
+                    <h4>2. Perhitungan Hak Akses (chmod & chown):</h4>
+                    <p>Nilai oktal: <strong>Read (r) = 4</strong>, <strong>Write (w) = 2</strong>, <strong>Execute (x) = 1</strong> untuk Owner, Group, dan Others.</p>
+                    <div class="code-block">sudo chmod 755 /var/www/html<br>sudo chown -R www-data:www-data /var/www/html</div>`
+            },
+            {
+                id: 8, likes: 22,
+                judul: "8. Rakit PC (Hardware)",
+                kategori: "hardware",
+                label_kategori: "Perakitan Komputer",
+                ikon: "fa-solid fa-microchip",
+                ringkasan: "Prosedur K3 perakitan komputer, pemasangan CPU, Thermal Paste, RAM Dual-Channel, manajemen kabel PSU, dan Front Panel.",
+                detail: `
+                    <p>Perakitan PC membutuhkan ketelitian dan penerapan prosedur K3 (membuang listrik statis tubuh sebelum menyentuh komponen).</p>
+                    <h4>Urutan Perakitan PC yang Sistematis:</h4>
+                    <ol>
+                        <li><strong>Pemasangan CPU & Heatsink:</strong> Cocokkan tanda segitiga emas CPU pada soket motherboard, kunci tuas, oleskan <em>thermal paste</em> sebesar biji kacang hijau, lalu pasang Cooler dan colokkan ke pin <strong>CPU_FAN</strong>.</li>
+                        <li><strong>Pemasangan RAM:</strong> Pasang di slot warna sama (misal Slot A2 & B2) untuk mengaktifkan <em>Dual-Channel</em> hingga pengait berbunyi klik.</li>
+                        <li><strong>Motherboard ke Casing:</strong> Pasang I/O Shield, sejajarkan lubang baut dengan <em>standoff</em> kuningan, lalu kencangkan sekrup.</li>
+                        <li><strong>Kabel Daya & Front Panel:</strong> Pasang PSU, SSD/HDD, kabel 24-pin ATX, 8-pin CPU, serta pin kecil Front Panel (<code>POWER SW</code>, <code>RESET SW</code>, <code>HDD LED</code>, <code>POWER LED</code>).</li>
+                    </ol>`
+            },
+            {
+                id: 9, likes: 45,
+                judul: "9. Konfigurasi Dasar MikroTik",
+                kategori: "network",
+                label_kategori: "RouterOS",
+                ikon: "fa-solid fa-router",
+                ringkasan: "Konfigurasi Router MikroTik sebagai Internet Gateway via Winbox: DHCP Client, IP LAN, DNS, NAT Masquerade, dan DHCP Server.",
+                detail: `
+                    <p><strong>MikroTik RouterOS</strong> digunakan untuk manajemen bandwidth, routing, hotspot, dan firewall gateway jaringan.</p>
+                    <h4>Skrip Konfigurasi Lengkap via New Terminal (Winbox):</h4>
+                    <div class="code-block"><span class="code-comment"># 1. Beri identitas nama router</span><br>/system identity set name="Router-Lab-TKJ"<br><br><span class="code-comment"># 2. Minta IP otomatis dari ISP pada ether1</span><br>/ip dhcp-client add interface=ether1 disabled=no<br><br><span class="code-comment"># 3. Pasang IP Gateway lokal di ether2</span><br>/ip address add address=192.168.50.1/24 interface=ether2<br><br><span class="code-comment"># 4. Konfigurasi DNS & NAT Masquerade</span><br>/ip dns set servers=8.8.8.8,1.1.1.1 allow-remote-requests=yes<br>/ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade</div>
+                    <p>Terakhir buka menu <strong>IP > DHCP Server > DHCP Setup</strong> pada <code>ether2</code> agar client mendapatkan IP otomatis.</p>`
+            },
+            {
+                id: 10, likes: 27,
+                judul: "10. Cisco Packet Tracer & CLI",
+                kategori: "network",
+                label_kategori: "Cisco IOS",
+                ikon: "fa-solid fa-diagram-project",
+                ringkasan: "Mode navigasi Cisco IOS CLI, konfigurasi IP Interface Router, manajemen VLAN Switch, serta Static Routing antar jaringan.",
+                detail: `
+                    <p>Perangkat jaringan <strong>Cisco</strong> menggunakan sistem operasi <strong>Cisco IOS</strong> yang dikonfigurasi melalui baris perintah (CLI).</p>
+                    <h4>1. Konfigurasi IP Interface & Static Route pada Router Cisco:</h4>
+                    <div class="code-block">Router&gt; enable<br>Router# configure terminal<br>Router(config)# hostname R1-TKJ<br>R1-TKJ(config)# interface gigabitEthernet 0/0<br>R1-TKJ(config-if)# ip address 192.168.10.1 255.255.255.0<br>R1-TKJ(config-if)# no shutdown<br>R1-TKJ(config-if)# exit<br>R1-TKJ(config)# ip route 192.168.20.0 255.255.255.0 10.10.10.2<br>R1-TKJ(config)# do write memory</div>
+                    <h4>2. Konfigurasi VLAN & Trunking pada Switch Cisco:</h4>
+                    <div class="code-block">Switch(config)# vlan 10<br>Switch(config-vlan)# name LAB_TKJ_1<br>Switch(config-vlan)# exit<br>Switch(config)# interface fastEthernet 0/1<br>Switch(config-if)# switchport mode access<br>Switch(config-if)# switchport access vlan 10</div>`
+            },
+            {
+                id: 11, likes: 16,
+                judul: "11. Web Server Nginx & Cloud",
+                kategori: "server",
+                label_kategori: "Web Server Modern",
+                ikon: "fa-solid fa-server",
+                ringkasan: "Arsitektur Nginx, instalasi di Ubuntu, konfigurasi Reverse Proxy untuk aplikasi Node.js/Python, serta deployment modern.",
+                detail: `
+                    <p><strong>Nginx</strong> adalah web server modern berkinerja tinggi dengan arsitektur <em>event-driven asynchronous</em> yang sangat hemat RAM dan unggul sebagai Reverse Proxy.</p>
+                    <h4>Instalasi & Konfigurasi Reverse Proxy Nginx:</h4>
+                    <div class="code-block">sudo apt update && sudo apt install nginx -y<br>sudo ufw allow 'Nginx Full'<br><br><span class="code-comment"># Contoh blok Reverse Proxy di /etc/nginx/sites-available/default:</span><br>location / {<br>    proxy_pass http://127.0.0.1:3000;<br>    proxy_set_header Host $host;<br>}<br>sudo nginx -t && sudo systemctl reload nginx</div>`
+            },
+            {
+                id: 12, likes: 29,
+                judul: "12. Tunnel Link (Cloudflare & Ngrok)",
+                kategori: "network",
+                label_kategori: "Tunneling & Port Forwarding",
+                ikon: "fa-solid fa-shield-halved",
+                ringkasan: "Mengekspos server lokal (localhost/LAN) di balik NAT ISP ke internet publik ber-HTTPS tanpa memerlukan IP Public Statis.",
+                detail: `
+                    <p><strong>Tunneling</strong> membuat jalur terenkripsi keluar ke server cloud sehingga web server lokal di sekolah (di balik NAT ISP) bisa diakses lewat internet menggunakan link HTTPS.</p>
+                    <h4>Perintah Cepat Cloudflare Tunnel & Ngrok:</h4>
+                    <div class="code-block"><span class="code-comment"># Opsi 1: Cloudflare Tunnel (Gratis link .trycloudflare.com)</span><br>cloudflared tunnel --url http://localhost:80<br><br><span class="code-comment"># Opsi 2: Ngrok HTTP / TCP Tunnel</span><br>ngrok http 80<br>ngrok tcp 22</div>`
+            },
+            {
+                id: 13, likes: 52,
+                judul: "13. Cara Hitung IP & Subnetting",
+                kategori: "network",
+                label_kategori: "Kalkulator & Rumus IP",
+                ikon: "fa-solid fa-calculator",
+                ringkasan: "Panduan lengkap menghitung Subnet Mask, Jumlah Subnet, Jumlah Host Valid, Network ID, dan Broadcast ID beserta Kalkulator IP.",
+                detail: `
+                    <p><strong>Subnetting</strong> memecah jaringan besar menjadi sub-jaringan kecil agar alokasi IP efisien.</p>
+                    <h4>Contoh Perhitungan Cepat Prefix /26 (<code>192.168.1.10/26</code>):</h4>
+                    <ul>
+                        <li><strong>Subnet Mask:</strong> <code>255.255.255.192</code> (26 bit angka 1, sisa 6 bit angka 0).</li>
+                        <li><strong>Jumlah Host Valid:</strong> $2^6 - 2 = 62$ perangkat per subnet.</li>
+                        <li><strong>Blok Subnet:</strong> $256 - 192 = 64$ (kelipatan 0, 64, 128, 192).</li>
+                    </ul>
+                    <div class="box-panel" style="background:var(--modal-bg);">
+                        <strong><i class="fa-solid fa-bolt"></i> Kalkulator IPv4 Otomatis:</strong>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; margin:10px 0;">
+                            <input type="text" id="inputIp" class="form-control" style="max-width:200px;" value="192.168.1.10" placeholder="IP Address">
+                            <select id="inputCidr" class="form-control" style="max-width:220px;">
+                                <option value="24">/24 (255.255.255.0)</option>
+                                <option value="25">/25 (255.255.255.128)</option>
+                                <option value="26" selected>/26 (255.255.255.192)</option>
+                                <option value="27">/27 (255.255.255.224)</option>
+                                <option value="28">/28 (255.255.255.240)</option>
+                                <option value="29">/29 (255.255.255.248)</option>
+                                <option value="30">/30 (255.255.255.252)</option>
+                            </select>
+                            <button class="btn-primary" onclick="hitungSubnet()">Hitung Sekarang</button>
+                        </div>
+                        <div id="hasilIp" style="font-size:0.9rem; line-height:1.6;">
+                            Klik tombol <strong>Hitung Sekarang</strong> untuk melihat hasil detail.
+                        </div>
+                    </div>`
+            },
+            {
+                id: 14, likes: 18,
+                judul: "14. DNS Server (Bind9)",
+                kategori: "server",
+                label_kategori: "Layanan Jaringan",
+                ikon: "fa-solid fa-address-book",
+                ringkasan: "Instalasi Bind9 di Ubuntu Server, konfigurasi Forward Zone & Reverse Zone, jenis record DNS (A, CNAME), dan uji nslookup.",
+                detail: `
+                    <p><strong>DNS (Domain Name System)</strong> menerjemahkan nama domain (seperti <code>smktkj.sch.id</code>) menjadi alamat IP numerik.</p>
+                    <h4>Instalasi & Konfigurasi Bind9 di Ubuntu:</h4>
+                    <div class="code-block">sudo apt update && sudo apt install bind9 bind9utils dnsutils -y<br><br><span class="code-comment"># Tambahkan zona di /etc/bind/named.conf.local lalu buat /etc/bind/db.smktkj</span><br>sudo named-checkconf<br>sudo systemctl restart bind9<br>nslookup smktkj.sch.id 127.0.0.1</div>`
+            },
+            {
+                id: 15, likes: 21,
+                judul: "15. Keamanan Jaringan & Firewall",
+                kategori: "network",
+                label_kategori: "Network Security",
+                ikon: "fa-solid fa-lock",
+                ringkasan: "Filtering paket data dengan Linux UFW, MikroTik Firewall Filter Rules (Input/Forward), serta pencegahan serangan jaringan lokal.",
+                detail: `
+                    <p>Keamanan jaringan melindungi integritas dan ketersediaan layanan server maupun infrastruktur router dari akses tidak sah.</p>
+                    <h4>Konfigurasi Firewall UFW Linux & MikroTik:</h4>
+                    <div class="code-block"><span class="code-comment"># Linux UFW</span><br>sudo ufw default deny incoming<br>sudo ufw allow 22/tcp && sudo ufw allow 80/tcp<br>sudo ufw enable<br><br><span class="code-comment"># MikroTik blokir ping dari internet</span><br>/ip firewall filter add chain=input in-interface=ether1 protocol=icmp action=drop</div>`
+            },
+            {
+                id: 16, likes: 33,
+                judul: "16. Fiber Optik & Splicing (FTTH)",
+                kategori: "network",
+                label_kategori: "Infrastruktur Optik",
+                ikon: "fa-solid fa-wave-square",
+                ringkasan: "Mengenal kabel Single-Mode vs Multi-Mode, alat kerja (Stripper, Cleaver, Fusion Splicer, OPM, OTDR), dan standar redaman.",
+                detail: `
+                    <p><strong>Fiber Optik</strong> mentransmisikan data menggunakan pulsa cahaya melalui inti kaca/plastik (<em>core</em>) dengan kecepatan tinggi dan bebas interferensi elektromagnetik.</p>
+                    <h4>1. Peralatan Kerja Fiber Optik:</h4>
+                    <ul>
+                        <li><strong>Fiber Stripper:</strong> Mengupas jaket luar dan lapisan <em>cladding/coating</em> serat optik.</li>
+                        <li><strong>Fiber Cleaver:</strong> Memotong ujung inti kaca serat optik secara presisi 90 derajat.</li>
+                        <li><strong>Fusion Splicer:</strong> Menyambung dua ujung serat optik dengan peleburan busur listrik (redaman sambungan ideal <code>&lt; 0.05 dB</code>).</li>
+                        <li><strong>OPM (Optical Power Meter):</strong> Mengukur kekuatan sinyal cahaya masuk (redaman bagus untuk FTTH umumnya antara <strong>-15 dBm hingga -24 dBm</strong>).</li>
+                        <li><strong>OTDR:</strong> Mendeteksi jarak titik putus atau tekukan kabel fiber optik secara akurat.</li>
+                    </ul>`
+            },
+            {
+                id: 17, likes: 17,
+                judul: "17. VoIP & Asterisk Server",
+                kategori: "server",
+                label_kategori: "Komunikasi Data",
+                ikon: "fa-solid fa-phone-volume",
+                ringkasan: "Membangun server telepon berbasis IP (VoIP) menggunakan Asterisk/Briker, konfigurasi dial-plan SIP, dan uji softphone Zoiper.",
+                detail: `
+                    <p><strong>VoIP (Voice over Internet Protocol)</strong> memungkinkan komunikasi suara melalui jaringan IP lokal maupun internet menggunakan protokol <strong>SIP (Port 5060)</strong>.</p>
+                    <h4>Langkah Membangun Server VoIP dengan Asterisk di Ubuntu:</h4>
+                    <div class="code-block">sudo apt update && sudo apt install asterisk -y</div>
+                    <ol>
+                        <li>Daftarkan nomor ekstensi pengguna (misal ekstensi <code>1001</code> dan <code>1002</code>) di file <code>/etc/asterisk/sip.conf</code>.</li>
+                        <li>Atur aturan panggilan antar ekstensi (<em>Dialplan</em>) di file <code>/etc/asterisk/extensions.conf</code>.</li>
+                        <li>Restart layanan dengan <code>sudo systemctl restart asterisk</code>, lalu uji panggilan antar laptop/HP menggunakan aplikasi softphone <strong>Zoiper</strong> atau <strong>Linphone</strong>.</li>
+                    </ol>`
+            },
+            {
+                id: 18, likes: 26,
+                judul: "18. Troubleshooting Jaringan",
+                kategori: "network",
+                label_kategori: "Diagnosa Jaringan",
+                ikon: "fa-solid fa-stethoscope",
+                ringkasan: "Teknik diagnosa gangguan jaringan sistematis (Layer 1–7 OSI) menggunakan ping, tracert, nslookup, netstat, dan Wireshark.",
+                detail: `
+                    <p>Saat jaringan bermasalah, teknisi TKJ melakukan pengecekan bertahap mulai dari lapisan fisik (kabel/lampu indikator) hingga lapisan aplikasi.</p>
+                    <h4>Perintah Wajib Diagnosa di CMD / Terminal:</h4>
+                    <div class="code-block">ipconfig /all              <span class="code-comment"># Cek IP, Subnet, Gateway, dan DNS aktif</span><br>ping 192.168.1.1 -t        <span class="code-comment"># Uji kestabilan koneksi ke Gateway terus-menerus</span><br>tracert 8.8.8.8            <span class="code-comment"># Melacak jalur hop router menuju internet</span><br>nslookup google.com        <span class="code-comment"># Menguji apakah DNS Server berhasil menerjemahkan domain</span><br>arp -a                     <span class="code-comment"># Melihat tabel pasangan IP dan MAC Address di LAN</span></div>
+                    <h4>Arti Pesan Error Ping:</h4>
+                    <ul>
+                        <li><strong>Reply from ...:</strong> Koneksi berhasil dan perangkat tujuan merespons.</li>
+                        <li><strong>Request Timed Out (RTO):</strong> Paket tidak mendapat balasan (bisa karena firewall memblokir ping, IP salah, atau jalur putus di tengah).</li>
+                        <li><strong>Destination Host Unreachable:</strong> Router/PC tidak menemukan rute ke jaringan tujuan (cek kabel LAN atau setting Gateway).</li>
+                    </ul>`
+            }
+        ];
 
-function updateProgress(){
-const total=materi.length;
-const selesai=materi.filter(m=>progres.includes(String(m.id)) || progres.includes(m.id)).length;
-const persen=total?Math.round(selesai/total*100):0;
-document.getElementById("progressText").textContent=`${selesai} / ${total} Materi Selesai (${persen}%)`;
-document.getElementById("progressFill").style.width=persen+"%";
-}
+        // ========================================================
+        // 3. BANK 25 SOAL KUIS TKJ LENGKAP (ACAK + TIMER)
+        // ========================================================
+        const bankSoalKuisTKJ = [
+            { tanya: "Susunan warna Pin 1 dan Pin 2 pada standar kabel jaringan T568B (Straight) adalah...", opsi: ["Putih Oranye - Oranye", "Putih Hijau - Hijau", "Putih Biru - Biru", "Oranye - Putih Oranye"], benar: "Putih Oranye - Oranye" },
+            { tanya: "Berapa jumlah IP Host valid yang dapat digunakan pada jaringan dengan prefix /26?", opsi: ["62 Host", "30 Host", "126 Host", "254 Host"], benar: "62 Host" },
+            { tanya: "Perintah pada MikroTik RouterOS agar client di jaringan lokal bisa mengakses internet melalui ether1 adalah...", opsi: ["/ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade", "/ip dhcp-server enable all", "/interface bridge add name=internet", "/ip route add gateway=ether2"], benar: "/ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade" },
+            { tanya: "Mode jaringan di Oracle VirtualBox yang membuat VM mendapat alamat IP langsung dari Router/Wi-Fi fisik adalah...", opsi: ["Bridged Adapter", "NAT", "Internal Network", "Host-Only Adapter"], benar: "Bridged Adapter" },
+            { tanya: "Port default yang digunakan oleh layanan Remote SSH Server dan Web Server HTTP secara berturut-turut adalah...", opsi: ["Port 22 dan Port 80", "Port 21 dan Port 443", "Port 23 dan Port 8080", "Port 53 dan Port 25"], benar: "Port 22 dan Port 80" },
+            { tanya: "Skema partisi yang wajib dipilih di Rufus saat menginstal Windows 10 pada motherboard mode UEFI modern adalah...", opsi: ["GPT", "MBR", "EXT4", "FAT16"], benar: "GPT" },
+            { tanya: "Perintah cepat di kotak dialog Run (Win + R) Windows untuk langsung membuka jendela Network Connections adalah...", opsi: ["ncpa.cpl", "devmgmt.msc", "msconfig", "services.msc"], benar: "ncpa.cpl" },
+            { tanya: "Direktori root default tempat menyimpan file HTML/PHP pada web server Apache2 dan Nginx di Ubuntu adalah...", opsi: ["/var/www/html", "/etc/apache2/sites", "/home/www/root", "/usr/local/web"], benar: "/var/www/html" },
+            { tanya: "Kabel UTP tipe Crossover digunakan untuk menghubungkan dua perangkat yang...", opsi: ["Sejenis (misal PC ke PC)", "Berbeda jenis (misal PC ke Switch)", "Berjarak lebih dari 500 meter", "Menggunakan sinyal cahaya optik"], benar: "Sejenis (misal PC ke PC)" },
+            { tanya: "Nilai oktal hak akses Linux 'chmod 755' memberikan izin kepada Owner berupa...", opsi: ["Read, Write, dan Execute (rwx)", "Read dan Write saja (rw-)", "Read dan Execute saja (r-x)", "Read saja (r--)"], benar: "Read, Write, dan Execute (rwx)" },
+            { tanya: "Perintah pada Cisco IOS CLI agar port interface router yang berstatus administratively down menjadi aktif adalah...", opsi: ["no shutdown", "enable interface", "ip up", "active port"], benar: "no shutdown" },
+            { tanya: "Subnet mask dalam bentuk desimal untuk prefix CIDR /27 adalah...", opsi: ["255.255.255.224", "255.255.255.192", "255.255.255.240", "255.255.255.128"], benar: "255.255.255.224" },
+            { tanya: "Alat kerja fiber optik yang berfungsi menyambung dua ujung inti serat kaca dengan peleburan busur listrik adalah...", opsi: ["Fusion Splicer", "Fiber Cleaver", "Optical Power Meter", "Tang Crimping"], benar: "Fusion Splicer" },
+            { tanya: "Layanan DNS Server populer di Linux Ubuntu yang menerjemahkan nama domain ke IP Address adalah...", opsi: ["Bind9", "OpenSSH", "Apache2", "Asterisk"], benar: "Bind9" },
+            { tanya: "Pesan 'Request Timed Out (RTO)' saat melakukan perintah ping menandakan...", opsi: ["Paket dikirim namun tidak ada balasan dari tujuan dalam batas waktu", "Kabel LAN terputus secara fisik dari laptop", "IP Address berhasil terhubung dengan cepat", "DNS Server berhasil menerjemahkan domain"], benar: "Paket dikirim namun tidak ada balasan dari tujuan dalam batas waktu" },
+            { tanya: "Perintah di terminal Linux untuk melihat alamat IP pada setiap interface jaringan adalah...", opsi: ["ip a", "ls -la", "chmod 755", "pwd"], benar: "ip a" },
+            { tanya: "Protokol standar yang digunakan untuk komunikasi panggilan suara pada server VoIP Asterisk berjalan di port...", opsi: ["Port 5060 (SIP)", "Port 22 (SSH)", "Port 80 (HTTP)", "Port 443 (HTTPS)"], benar: "Port 5060 (SIP)" },
+            { tanya: "Chain pada MikroTik Firewall Filter yang digunakan untuk menyaring trafik yang melewati router menuju internet adalah...", opsi: ["forward", "input", "output", "prerouting"], benar: "forward" },
+            { tanya: "Layanan yang memungkinkan server lokal (localhost) di balik NAT ISP dapat diakses lewat link HTTPS publik tanpa IP Public statis adalah...", opsi: ["Cloudflare Tunnel / Ngrok", "DHCP Client", "DNS Cache", "LAN Tester"], benar: "Cloudflare Tunnel / Ngrok" },
+            { tanya: "Kabel kecil dari casing PC yang dihubungkan ke motherboard agar tombol daya depan PC berfungsi adalah...", opsi: ["POWER SW", "HDD LED", "SPEAKER", "SATA DATA"], benar: "POWER SW" },
+            { tanya: "Perintah di Cisco IOS untuk menyimpan seluruh konfigurasi yang sedang berjalan ke NVRAM agar tidak hilang saat router mati adalah...", opsi: ["write memory", "reload", "show running-config", "shutdown"], benar: "write memory" },
+            { tanya: "Berapa jumlah host valid pada jaringan point-to-point dengan prefix /30?", opsi: ["2 Host", "4 Host", "6 Host", "14 Host"], benar: "2 Host" },
+            { tanya: "Perintah CMD di Windows untuk melacak jalur router (hop) yang dilewati paket data menuju server tujuan adalah...", opsi: ["tracert", "ipconfig", "netsh", "arp -a"], benar: "tracert" },
+            { tanya: "Alat ukur fiber optik yang digunakan untuk mengetahui besarnya redaman/daya sinyal cahaya masuk (dBm) adalah...", opsi: ["OPM (Optical Power Meter)", "LAN Tester", "Multimeter", "PoE Injector"], benar: "OPM (Optical Power Meter)" },
+            { tanya: "Perintah Linux untuk menyalin file dari komputer lokal ke server jarak jauh melalui jalur terenkripsi SSH adalah...", opsi: ["scp", "mkdir", "rm -rf", "ping"], benar: "scp" }
+        ];
 
-async function toggleSelesai(id){
-id=String(id);
-if(progres.includes(id)) progres=progres.filter(x=>String(x)!==id);
-else progres.push(id);
-localStorage.setItem("tkj_selesai",JSON.stringify(progres));
-renderMateri();
-updateProgress();
-}
+        let materiAktifId = null;
+        let currentFilter = 'all';
+        let materiSelesai = JSON.parse(localStorage.getItem('tkj_selesai') || '[]');
 
-async function tambahLike(id){
-const item=materi.find(x=>String(x.id)===id);
-if(!item)return;
-const nilai=(Number(item.likes)||0)+1;
-item.likes=nilai;
-renderMateri();
-if(supabaseAktif){
-const {error}=await db.from("materi_tkj").update({likes:nilai}).eq("id",item.id);
-if(error)alert("Like belum berhasil disimpan: "+error.message);
-}
-}
+        // ========================================================
+        // 4. INTEGRASI SUPABASE (ANTI-DUPLIKAT, LIKE, KOMENTAR)
+        // ========================================================
+        async function muatMateriDariSupabase() {
+            if (!isSupabaseReady) {
+                renderMateri();
+                updateProgressBar();
+                return;
+            }
 
-// ==========================================
-// DETAIL MATERI DAN KOMENTAR
-// ==========================================
-function bukaDetail(id){
-materiAktif=materi.find(x=>String(x.id)===String(id));
-if(!materiAktif)return;
-document.getElementById("detailCategory").textContent=materiAktif.label_kategori||materiAktif.kategori;
-document.getElementById("detailTitle").textContent=materiAktif.judul;
-document.getElementById("detailContent").innerHTML=materiAktif.detail||"<p>Belum ada isi materi.</p>";
-document.getElementById("detailContent").querySelectorAll(".code-block").forEach(block=>{
-const wrapper=document.createElement("div");
-wrapper.className="code-wrapper";
-block.parentNode.insertBefore(wrapper,block);
-wrapper.appendChild(block);
-const btn=document.createElement("button");
-btn.className="copy";
-btn.innerHTML='<i class="fa-regular fa-copy"></i> Salin';
-btn.onclick=async()=>{
-try{await navigator.clipboard.writeText(block.innerText);btn.textContent="Tersalin";}
-catch{alert("Browser tidak mengizinkan salin otomatis.");}
-};
-wrapper.appendChild(btn);
-});
-document.getElementById("detailModal").classList.add("show");
-muatKomentar(materiAktif.id);
-}
+            const { data, error } = await supabaseClient
+                .from('materi_tkj')
+                .select('*')
+                .order('id', { ascending: true });
 
-async function muatKomentar(id){
-const list=document.getElementById("commentList");
-list.innerHTML="<p>Memuat diskusi...</p>";
-if(!supabaseAktif){
-list.innerHTML="<p>Diskusi membutuhkan koneksi Supabase.</p>";
-return;
-}
-const {data,error}=await db.from("komentar_tkj").select("*").eq("materi_id",id).order("created_at",{ascending:false});
-if(error){
-list.innerHTML="<p>Belum dapat memuat diskusi.</p>";
-console.error(error);
-return;
-}
-if(!data.length){
-list.innerHTML="<p>Belum ada komentar. Jadilah yang pertama!</p>";
-return;
-}
-list.innerHTML=data.map(k=>`
-<div class="comment">
-<strong><i class="fa-solid fa-user"></i> ${escapeHTML(k.nama)}</strong>
-<p>${escapeHTML(k.pesan)}</p>
-</div>`).join("");
-}
+            if (error) {
+                console.warn('Info Supabase:', error.message);
+                document.getElementById('db-status').innerHTML = `<div class="dot" style="background:#ef4444;"></div><span>Mode Lokal</span>`;
+                renderMateri();
+                updateProgressBar();
+                return;
+            }
 
-async function kirimKomentar(){
-if(!materiAktif)return;
-const nama=document.getElementById("commentName").value.trim();
-const pesan=document.getElementById("commentText").value.trim();
-if(!nama||!pesan){alert("Isi nama dan komentar terlebih dahulu.");return;}
-if(!supabaseAktif){alert("Supabase belum terhubung.");return;}
-const {error}=await db.from("komentar_tkj").insert([{
-materi_id:materiAktif.id,nama,pesan
-}]);
-if(error){alert("Komentar gagal dikirim: "+error.message);return;}
-document.getElementById("commentText").value="";
-muatKomentar(materiAktif.id);
-}
+            if (data && data.length > 0) {
+                const unikMap = new Map();
+                data.forEach(item => {
+                    if (!unikMap.has(item.judul)) {
+                        unikMap.set(item.judul, item);
+                    }
+                });
+                dataMateriTKJ = Array.from(unikMap.values());
+                document.getElementById('db-status').innerHTML = `<div class="dot"></div><span>Supabase Aktif (${dataMateriTKJ.length} Modul)</span>`;
+            } else if (data && data.length === 0) {
+                const dataAwal = dataMateriTKJ.map(({ id, ...rest }) => rest);
+                const { data: inserted, error: insErr } = await supabaseClient.from('materi_tkj').insert(dataAwal).select();
+                if (!insErr && inserted) {
+                    dataMateriTKJ = inserted;
+                    document.getElementById('db-status').innerHTML = `<div class="dot"></div><span>Supabase Tersinkron (${inserted.length} Modul)</span>`;
+                }
+            }
+            renderMateri(currentFilter, document.getElementById('searchInput').value);
+            updateProgressBar();
+        }
 
-// ==========================================
-// TAMBAH, EDIT, DAN HAPUS MATERI
-// ==========================================
-function bukaTambah(){
-document.getElementById("materiForm").reset();
-document.getElementById("materiForm").dataset.editId="";
-document.getElementById("addModal").classList.add("show");
-}
+        async function tambahLike(event, id) {
+            event.stopPropagation();
+            const item = dataMateriTKJ.find(m => m.id === id);
+            if (!item) return;
 
-function editMateri(id){
-const item=materi.find(x=>String(x.id)===String(id));
-if(!item)return;
-const pin=prompt("Masukkan PIN Admin:");
-if(pin!==ADMIN_PIN){alert("PIN Admin salah.");return;}
-document.getElementById("materiForm").dataset.editId=String(item.id);
-document.getElementById("adminPin").value=pin;
-document.getElementById("newTitle").value=item.judul;
-document.getElementById("newCategory").value=item.kategori;
-document.getElementById("newSummary").value=item.ringkasan;
-document.getElementById("newDetail").value=item.detail;
-document.getElementById("addModal").classList.add("show");
-}
+            item.likes = (item.likes || 0) + 1;
+            renderMateri(currentFilter, document.getElementById('searchInput').value);
 
-document.getElementById("materiForm").addEventListener("submit",async event=>{
-event.preventDefault();
-const pin=document.getElementById("adminPin").value;
-if(pin!==ADMIN_PIN){alert("PIN Admin salah.");return;}
-if(!supabaseAktif){alert("Supabase belum terhubung. Materi tidak dapat disimpan ke cloud.");return;}
+            if (isSupabaseReady) {
+                await supabaseClient.from('materi_tkj').update({ likes: item.likes }).eq('id', id);
+            }
+        }
 
-const kategori=document.getElementById("newCategory").value;
-const label={
-hardware:"Hardware & OS",
-server:"Linux & Server",
-network:"Jaringan & Routing"
-};
-const ikon={
-hardware:"fa-solid fa-computer",
-server:"fa-solid fa-server",
-network:"fa-solid fa-network-wired"
-};
-const payload={
-judul:document.getElementById("newTitle").value.trim(),
-kategori,
-label_kategori:label[kategori],
-ikon:ikon[kategori],
-ringkasan:document.getElementById("newSummary").value.trim(),
-detail:document.getElementById("newDetail").value,
-likes:0
-};
-const editId=event.target.dataset.editId;
+        function toggleSelesai(event, id) {
+            event.stopPropagation();
+            if (materiSelesai.includes(id)) {
+                materiSelesai = materiSelesai.filter(item => item !== id);
+            } else {
+                materiSelesai.push(id);
+            }
+            localStorage.setItem('tkj_selesai', JSON.stringify(materiSelesai));
+            renderMateri(currentFilter, document.getElementById('searchInput').value);
+            updateProgressBar();
+        }
 
-let result;
-if(editId){
-result=await db.from("materi_tkj").update(payload).eq("id",editId).select();
-}else{
-result=await db.from("materi_tkj").insert([payload]).select();
-}
-if(result.error){alert("Gagal menyimpan: "+result.error.message);return;}
-tutupModal("addModal");
-await koneksiDatabase();
-alert(editId?"Materi berhasil diperbarui!":"Materi berhasil ditambahkan!");
-});
+        function updateProgressBar() {
+            const total = dataMateriTKJ.length;
+            const selesaiCount = dataMateriTKJ.filter(m => materiSelesai.includes(m.id)).length;
+            const persen = total > 0 ? Math.round((selesaiCount / total) * 100) : 0;
+            document.getElementById('progressText').textContent = `${selesaiCount} / ${total} Materi Selesai (${persen}%)`;
+            document.getElementById('progressBarFill').style.width = `${persen}%`;
+        }
 
-async function hapusMateri(id){
-const pin=prompt("Masukkan PIN Admin:");
-if(pin!==ADMIN_PIN){alert("PIN Admin salah.");return;}
-if(!confirm("Yakin ingin menghapus materi ini?"))return;
-if(!supabaseAktif){alert("Hubungkan Supabase untuk menghapus materi.");return;}
-const {error}=await db.from("materi_tkj").delete().eq("id",id);
-if(error){alert("Gagal menghapus: "+error.message);return;}
-progres=progres.filter(x=>String(x)!==String(id));
-localStorage.setItem("tkj_selesai",JSON.stringify(progres));
-await koneksiDatabase();
-alert("Materi berhasil dihapus.");
-}
+        async function simpanMateriBaru(e) {
+            e.preventDefault();
+            if (document.getElementById('pinAdmin').value !== ADMIN_PIN) {
+                alert('PIN Admin salah! Gunakan PIN default: 1234');
+                return;
+            }
 
-// ==========================================
-// MODAL
-// ==========================================
-function tutupModal(id){
-document.getElementById(id).classList.remove("show");
-}
-document.querySelectorAll(".modal").forEach(modal=>{
-modal.addEventListener("click",event=>{
-if(event.target===modal)modal.classList.remove("show");
-});
-});
+            const kat = document.getElementById('newKategori').value;
+            const labelMap = { hardware: 'Hardware & OS', server: 'Linux & Server', network: 'Jaringan & Routing' };
+            const ikonMap = { hardware: 'fa-solid fa-computer', server: 'fa-solid fa-server', network: 'fa-solid fa-network-wired' };
 
-// ==========================================
-// FILTER DAN PENCARIAN
-// ==========================================
-document.querySelectorAll(".filter").forEach(btn=>{
-btn.addEventListener("click",()=>{
-document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
-btn.classList.add("active");
-filterAktif=btn.dataset.filter;
-renderMateri();
-});
-});
-document.getElementById("searchInput").addEventListener("input",renderMateri);
+            const materiBaru = {
+                judul: document.getElementById('newJudul').value,
+                kategori: kat,
+                label_kategori: labelMap[kat],
+                ikon: ikonMap[kat],
+                ringkasan: document.getElementById('newRingkasan').value,
+                detail: document.getElementById('newDetail').value,
+                likes: 0
+            };
 
-// ==========================================
-// DARK MODE
-// ==========================================
-function toggleTheme(){
-document.body.classList.toggle("dark");
-const gelap=document.body.classList.contains("dark");
-localStorage.setItem("tkj_theme",gelap?"dark":"light");
-document.getElementById("themeBtn").innerHTML=gelap?
-'<i class="fa-solid fa-sun"></i>':
-'<i class="fa-solid fa-moon"></i>';
-}
-if(localStorage.getItem("tkj_theme")==="dark"){
-document.body.classList.add("dark");
-document.getElementById("themeBtn").innerHTML='<i class="fa-solid fa-sun"></i>';
-}
+            if (isSupabaseReady) {
+                const { data, error } = await supabaseClient.from('materi_tkj').insert([materiBaru]).select();
+                if (error) { alert('Gagal menyimpan: ' + error.message); return; }
+                if (data) dataMateriTKJ.push(data[0]);
+            } else {
+                materiBaru.id = Date.now();
+                dataMateriTKJ.push(materiBaru);
+            }
 
-// ==========================================
-// KALKULATOR SUBNETTING
-// ==========================================
-function hitungSubnet(){
-const ip=document.getElementById("calcIp").value.trim();
-const cidr=Number(document.getElementById("calcCidr").value);
-const parts=ip.split(".").map(Number);
-const result=document.getElementById("calcResult");
-if(parts.length!==4||parts.some(n=>!Number.isInteger(n)||n<0||n>255)){
-result.innerHTML='<span style="color:#dc2626">Format IP tidak valid.</span>';
-return;
-}
-const toInt=parts.reduce((acc,n)=>((acc<<8)|n)>>>0,0);
-const mask=cidr===0?0:(0xffffffff<<(32-cidr))>>>0;
-const network=(toInt&mask)>>>0;
-const broadcast=(network|(~mask))>>>0;
-const convert=n=>[(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join(".");
-const host=cidr>=31?Math.pow(2,32-cidr):Math.pow(2,32-cidr)-2;
-const first=cidr>=31?network:network+1;
-const last=cidr>=31?broadcast:broadcast-1;
-result.innerHTML=`
-<strong>Subnet Mask:</strong> ${convert(mask)}<br>
-<strong>Network ID:</strong> ${convert(network)}<br>
-<strong>IP Pertama:</strong> ${convert(first)}<br>
-<strong>IP Terakhir:</strong> ${convert(last)}<br>
-<strong>Broadcast:</strong> ${convert(broadcast)}<br>
-<strong>Jumlah Host:</strong> ${host}
-`;
-}
+            document.getElementById('formTambahMateri').reset();
+            tutupModal('modalTambahOverlay');
+            renderMateri(currentFilter, document.getElementById('searchInput').value);
+            updateProgressBar();
+            alert('Materi baru berhasil ditambahkan!');
+        }
 
-// ==========================================
-// KUIS INTERAKTIF
-// ==========================================
-let soalAktif=[];
-let jawaban={};
-let timerInterval=null;
-let waktu=120;
-let kuisSelesai=false;
+        async function muatKomentar(materiId) {
+            const listEl = document.getElementById('daftarKomentar');
+            if (!isSupabaseReady) {
+                listEl.innerHTML = `<p style="font-size:0.84rem; color:#64748b;">Hubungkan Supabase agar kolom diskusi tersimpan ke database.</p>`;
+                return;
+            }
 
-function acak(array){
-const hasil=[...array];
-for(let i=hasil.length-1;i>0;i--){
-const j=Math.floor(Math.random()*(i+1));
-[hasil[i],hasil[j]]=[hasil[j],hasil[i]];
-}
-return hasil;
-}
-function formatTimer(n){
-return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
-}
-function bukaKuis(){
-clearInterval(timerInterval);
-waktu=120;
-jawaban={};
-kuisSelesai=false;
-soalAktif=acak(bankSoal).slice(0,10).map(s=>{
-const opsi=acak(s.o.map((text,index)=>({text,benar:index===s.a})));
-return {q:s.q,opsi};
-});
-document.getElementById("timer").textContent="02:00";
-document.getElementById("quizStatus").textContent="10 Soal Acak";
-document.getElementById("quizContent").innerHTML=soalAktif.map((s,i)=>`
-<div class="quiz-question">
-<strong>${i+1}. ${escapeHTML(s.q)}</strong>
-${s.opsi.map((o,j)=>`
-<button class="quiz-option" id="opt-${i}-${j}" onclick="pilihOpsi(${i},${j})">
-${String.fromCharCode(65+j)}. ${escapeHTML(o.text)}
-</button>`).join("")}
-</div>`).join("")+`
-<button class="btn primary" style="width:100%;margin-top:12px" onclick="selesaiKuis(false)">Selesai & Lihat Nilai</button>
-<div id="quizResult"></div>`;
-document.getElementById("quizModal").classList.add("show");
-timerInterval=setInterval(()=>{
-waktu--;
-document.getElementById("timer").textContent=formatTimer(waktu);
-if(waktu<=0)selesaiKuis(true);
-},1000);
-}
-function pilihOpsi(i,j){
-if(kuisSelesai)return;
-jawaban[i]=j;
-soalAktif[i].opsi.forEach((_,index)=>{
-document.getElementById(`opt-${i}-${index}`).classList.toggle("selected",index===j);
-});
-}
-function selesaiKuis(waktuHabis){
-if(kuisSelesai)return;
-kuisSelesai=true;
-clearInterval(timerInterval);
-let benar=0;
-soalAktif.forEach((s,i)=>{
-s.opsi.forEach((o,j)=>{
-const btn=document.getElementById(`opt-${i}-${j}`);
-btn.disabled=true;
-if(o.benar)btn.classList.add("correct");
-else if(j===jawaban[i])btn.classList.add("wrong");
-});
-if(jawaban[i]!==undefined&&s.opsi[jawaban[i]].benar)benar++;
-});
-const nilai=benar*10;
-document.getElementById("quizStatus").textContent="Kuis selesai";
-document.getElementById("quizResult").innerHTML=`
-<div class="panel" style="text-align:center;margin-top:15px">
-<h3>${waktuHabis?"Waktu Habis!":"Hasil Kuis"}</h3>
-<h2 style="font-size:2rem;color:var(--primary)">${nilai}/100</h2>
-<p>Jawaban benar ${benar} dari 10 soal.</p>
-<button class="btn primary" onclick="bukaKuis()">Acak Soal Baru</button>
-</div>`;
-}
-function tutupKuis(){
-clearInterval(timerInterval);
-tutupModal("quizModal");
-}
+            listEl.innerHTML = `<p style="font-size:0.84rem; color:#64748b;">Memuat catatan diskusi...</p>`;
+            const { data, error } = await supabaseClient
+                .from('komentar_tkj')
+                .select('*')
+                .eq('materi_id', materiId)
+                .order('created_at', { ascending: false });
 
-// ==========================================
-// MULAI APLIKASI
-// ==========================================
-koneksiDatabase();
-</script>
+            if (error || !data || data.length === 0) {
+                listEl.innerHTML = `<p style="font-size:0.84rem; color:#64748b;">Belum ada catatan/pertanyaan di materi ini. Jadilah yang pertama!</p>`;
+                return;
+            }
+
+            listEl.innerHTML = data.map(k => `
+                <div class="comment-item">
+                    <strong><i class="fa-solid fa-user-graduate"></i> ${k.nama}</strong>
+                    <p>${k.pesan}</p>
+                </div>
+            `).join('');
+        }
+
+        async function kirimKomentar() {
+            const nama = document.getElementById('namaKomentar').value.trim();
+            const pesan = document.getElementById('isiKomentar').value.trim();
+            if (!nama || !pesan) { alert('Isi nama dan pesan terlebih dahulu!'); return; }
+            if (!isSupabaseReady) { alert('Koneksi Supabase belum aktif.'); return; }
+
+            const { error } = await supabaseClient.from('komentar_tkj').insert([{ materi_id: materiAktifId, nama, pesan }]);
+            if (error) { alert('Gagal mengirim komentar: ' + error.message); return; }
+
+            document.getElementById('isiKomentar').value = '';
+            muatKomentar(materiAktifId);
+        }
+
+        // ========================================================
+        // 5. RENDER KARTU, COPY CODE BUTTON & MODAL
+        // ========================================================
+        function renderMateri(filterKategori = 'all', keyword = '') {
+            const gridEl = document.getElementById('materiGrid');
+            document.getElementById('btnAllMateri').textContent = `Semua Materi (${dataMateriTKJ.length})`;
+            gridEl.innerHTML = '';
+
+            const filtered = dataMateriTKJ.filter(item => {
+                const cocokKategori = filterKategori === 'all' || item.kategori === filterKategori;
+                const cocokKeyword = item.judul.toLowerCase().includes(keyword.toLowerCase()) ||
+                                     item.ringkasan.toLowerCase().includes(keyword.toLowerCase());
+                return cocokKategori && cocokKeyword;
+            });
+
+            if (filtered.length === 0) {
+                gridEl.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding: 2rem;">Materi tidak ditemukan.</p>`;
+                return;
+            }
+
+            filtered.forEach((item, index) => {
+                const isDone = materiSelesai.includes(item.id);
+                const card = document.createElement('div');
+                card.className = `card ${isDone ? 'completed' : ''}`;
+                card.style.animationDelay = `${index * 0.03}s`;
+                card.innerHTML = `
+                    <div onclick="bukaModal(${item.id})">
+                        <div class="card-header">
+                            <div class="icon-box"><i class="${item.ikon}"></i></div>
+                            <span class="category-badge">${item.label_kategori}</span>
+                        </div>
+                        <h3>${item.judul}</h3>
+                        <p>${item.ringkasan}</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="btn-baca" onclick="bukaModal(${item.id})">
+                            Baca Lengkap <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                        <div class="card-actions-right">
+                            <button class="btn-check ${isDone ? 'done' : ''}" onclick="toggleSelesai(event, ${item.id})" title="Tandai sudah dipraktikkan">
+                                <i class="fa-solid fa-check"></i> ${isDone ? 'Selesai' : 'Tandai'}
+                            </button>
+                            <button class="btn-like" onclick="tambahLike(event, ${item.id})" title="Sukai materi ini">
+                                <i class="fa-solid fa-heart" style="color:#ef4444;"></i> ${item.likes || 0}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                gridEl.appendChild(card);
+            });
+        }
+
+        function bukaModal(id) {
+            const item = dataMateriTKJ.find(m => m.id === id);
+            if (!item) return;
+            materiAktifId = id;
+            document.getElementById('modalCategory').textContent = item.label_kategori;
+            document.getElementById('modalTitle').textContent = item.judul;
+            
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = item.detail;
+
+            modalBody.querySelectorAll('.code-block').forEach((block) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'code-wrapper';
+                block.parentNode.insertBefore(wrapper, block);
+                wrapper.appendChild(block);
+
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'copy-code-btn';
+                copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Salin';
+                copyBtn.onclick = () => {
+                    navigator.clipboard.writeText(block.innerText);
+                    copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Tersalin!';
+                    setTimeout(() => copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Salin', 1800);
+                };
+                wrapper.appendChild(copyBtn);
+            });
+
+            document.getElementById('modalOverlay').classList.add('active');
+            muatKomentar(id);
+        }
+
+        function bukaModalTambah() {
+            document.getElementById('modalTambahOverlay').classList.add('active');
+        }
+
+        function tutupModal(overlayId) {
+            document.getElementById(overlayId).classList.remove('active');
+        }
+
+        // ========================================================
+        // 6. LOGIKA KUIS ACAK (SHUFFLE SOAL & OPSI) + TIMER
+        // ========================================================
+        let soalAktifKuis = [];
+        let jawabanUser = {};
+        let kuisTimerInterval = null;
+        let sisaWaktuDetik = 120; // 2 Menit (120 detik)
+        let kuisSelesai = false;
+
+        function acakArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function formatWaktu(detik) {
+            const m = String(Math.floor(detik / 60)).padStart(2, '0');
+            const s = String(detik % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function bukaModalKuis() {
+            clearInterval(kuisTimerInterval);
+            jawabanUser = {};
+            kuisSelesai = false;
+            sisaWaktuDetik = 120;
+
+            // Ambil 10 soal acak dari 25 bank soal & acak juga urutan opsi jawabannya
+            soalAktifKuis = acakArray(bankSoalKuisTKJ).slice(0, 10).map(item => ({
+                tanya: item.tanya,
+                opsiAcak: acakArray(item.opsi),
+                benar: item.benar
+            }));
+
+            const timerBadge = document.getElementById('quizTimerDisplay');
+            timerBadge.classList.remove('danger');
+            document.getElementById('timerText').textContent = formatWaktu(sisaWaktuDetik);
+            document.getElementById('quizStatusText').textContent = "10 Soal Acak • Jawab sebelum waktu habis!";
+
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = soalAktifKuis.map((s, idx) => `
+                <div class="box-panel" style="margin-top:14px;">
+                    <strong style="font-size:0.95rem;">${idx + 1}. ${s.tanya}</strong>
+                    <div style="margin-top:8px;">
+                        ${s.opsiAcak.map((teksOpsi, oIdx) => `
+                            <button class="quiz-option" id="q_${idx}_${oIdx}" onclick="pilihJawaban(${idx}, ${oIdx})">
+                                ${String.fromCharCode(65 + oIdx)}. ${teksOpsi}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('') + `
+                <div style="display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;" id="quizActionButtons">
+                    <button class="btn-primary" style="flex:1; justify-content:center;" onclick="cekSkorKuis(false)">
+                        <i class="fa-solid fa-check-double"></i> Selesai & Lihat Nilai
+                    </button>
+                    <button class="btn-outline" onclick="bukaModalKuis()" title="Acak ulang soal baru">
+                        <i class="fa-solid fa-shuffle"></i> Acak Soal Baru
+                    </button>
+                </div>
+                <div id="hasilKuis" style="margin-top:14px;"></div>
+            `;
+
+            document.getElementById('modalKuisOverlay').classList.add('active');
+
+            // Jalankan Timer Hitung Mundur
+            kuisTimerInterval = setInterval(() => {
+                sisaWaktuDetik--;
+                document.getElementById('timerText').textContent = formatWaktu(sisaWaktuDetik);
+
+                if (sisaWaktuDetik <= 20) {
+                    timerBadge.classList.add('danger');
+                }
+
+                if (sisaWaktuDetik <= 0) {
+                    clearInterval(kuisTimerInterval);
+                    cekSkorKuis(true);
+                }
+            }, 1000);
+        }
+
+        function tutupModalKuis() {
+            clearInterval(kuisTimerInterval);
+            document.getElementById('modalKuisOverlay').classList.remove('active');
+        }
+
+        function pilihJawaban(soalIdx, opsiIdx) {
+            if (kuisSelesai) return;
+            jawabanUser[soalIdx] = opsiIdx;
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`q_${soalIdx}_${i}`);
+                if (btn) btn.classList.remove('selected');
+            }
+            document.getElementById(`q_${soalIdx}_${opsiIdx}`).classList.add('selected');
+        }
+
+        function cekSkorKuis(waktuHabis = false) {
+            if (kuisSelesai) return;
+            kuisSelesai = true;
+            clearInterval(kuisTimerInterval);
+
+            let benar = 0;
+            const waktuTerpakai = 120 - sisaWaktuDetik;
+
+            soalAktifKuis.forEach((s, idx) => {
+                const pilihanIdx = jawabanUser[idx];
+                s.opsiAcak.forEach((teksOpsi, oIdx) => {
+                    const btn = document.getElementById(`q_${idx}_${oIdx}`);
+                    btn.disabled = true;
+                    if (teksOpsi === s.benar) {
+                        btn.classList.add('correct');
+                    } else if (pilihanIdx === oIdx) {
+                        btn.classList.add('wrong');
+                    }
+                });
+
+                if (pilihanIdx !== undefined && s.opsiAcak[pilihanIdx] === s.benar) {
+                    benar++;
+                }
+            });
+
+            const nilai = Math.round((benar / soalAktifKuis.length) * 100);
+            document.getElementById('quizStatusText').textContent = waktuHabis ? "⏰ Waktu Habis!" : "✅ Kuis Selesai!";
+
+            document.getElementById('hasilKuis').innerHTML = `
+                <div class="info-callout" style="text-align:center; font-size:1rem;">
+                    ${waktuHabis ? '<div style="color:#dc2626; font-weight:700; margin-bottom:4px;">⏰ Waktu Habis! Jawaban otomatis dikoreksi.</div>' : ''}
+                    <strong>Nilai Akhir Kamu: ${nilai} / 100</strong><br>
+                    <span style="font-size:0.88rem;">Benar ${benar} dari ${soalAktifKuis.length} soal • Waktu pengerjaan: ${waktuTerpakai} detik</span>
+                    <div style="margin-top:12px;">
+                        <button class="btn-primary" onclick="bukaModalKuis()">
+                            <i class="fa-solid fa-rotate-right"></i> Main Lagi (Soal Baru Diacak)
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('hasilKuis').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-sky');
+            const isDark = document.body.classList.contains('dark-sky');
+            document.getElementById('themeBtn').innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderMateri(currentFilter, document.getElementById('searchInput').value);
+            });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderMateri(currentFilter, e.target.value);
+        });
+
+        function hitungSubnet() {
+            const ipStr = document.getElementById('inputIp').value.trim();
+            const cidr = parseInt(document.getElementById('inputCidr').value);
+            const oktet = ipStr.split('.').map(Number);
+
+            if (oktet.length !== 4 || oktet.some(n => isNaN(n) || n < 0 || n > 255)) {
+                document.getElementById('hasilIp').innerHTML = `<span style="color:#ef4444;">Format IP tidak valid! Contoh: 192.168.1.10</span>`;
+                return;
+            }
+
+            const ipInt = ((oktet[0] << 24) | (oktet[1] << 16) | (oktet[2] << 8) | oktet[3]) >>> 0;
+            const maskInt = (0xffffffff << (32 - cidr)) >>> 0;
+            const netInt = (ipInt & maskInt) >>> 0;
+            const broadInt = (netInt | (~maskInt)) >>> 0;
+            const hostValid = Math.pow(2, 32 - cidr) - 2;
+
+            const intToIp = (num) => [(num >>> 24) & 255, (num >>> 16) & 255, (num >>> 8) & 255, num & 255].join('.');
+
+            document.getElementById('hasilIp').innerHTML = `
+                <strong>Subnet Mask:</strong> ${intToIp(maskInt)}<br>
+                <strong>Network ID:</strong> ${intToIp(netInt)}<br>
+                <strong>Range IP Valid:</strong> ${intToIp(netInt + 1)} - ${intToIp(broadInt - 1)}<br>
+                <strong>Broadcast ID:</strong> ${intToIp(broadInt)}<br>
+                <strong>Total Host Valid:</strong> ${hostValid} perangkat
+            `;
+        }
+
+        // ========================================================
+        // 7. ANIMASI PARTIKEL JARINGAN BACKGROUND (CANVAS)
+        // ========================================================
+        const canvas = document.getElementById('network-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        for (let i = 0; i < 45; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.7,
+                vy: (Math.random() - 0.5) * 0.7,
+                r: Math.random() * 2.5 + 1.5
+            });
+        }
+
+        function animateNetwork() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(14, 165, 233, 0.4)';
+                ctx.fill();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    let p2 = particles[j];
+                    let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 140) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(14, 165, 233, ${0.24 - dist / 650})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateNetwork);
+        }
+
+        // Jalankan Aplikasi
+        muatMateriDariSupabase();
+        animateNetwork();
+    </script>
 </body>
 </html>
